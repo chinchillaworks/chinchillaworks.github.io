@@ -1,0 +1,69 @@
+{
+  "_ayuda": [
+    "Aquí están todos los textos y enlaces de la web. Cambia solo lo que va entre comillas a la derecha de los dos puntos.",
+    "No quites comas ni comillas. Si dentro de un texto necesitas comillas dobles, pon una barra delante, así: \"",
+    "Si el archivo tiene un error, la web no se rompe: sale con los textos anteriores.",
+    "Los títulos grandes (Chinchilla, HITWAVE y About us) son dibujos y no se cambian desde aquí."
+  ],
+
+  "portada": {
+    "lema": "A video game studio of two, currently making HITWAVE."
+  },
+
+  "menu": {
+    "hitwave": "HITWAVE",
+    "about": "About us"
+  },
+
+  "hitwave": {
+    "ferias": "Exhibited at",
+    "musica": "Featuring music by Aiko el grupo",
+    "discografica": "Courtesy of Elefant Records",
+    "descripcion": "Fists-only action seen from above. Chain your hits, fill the power bar and let it all out at once.",
+    "boton_trailer": "Watch the trailer",
+    "enlace_trailer": "https://www.youtube.com/watch?v=0DvsxR8JLrw",
+    "boton_demo": "Play the free demo",
+    "enlace_demo": "https://yojhan.itch.io/hitwave"
+  },
+
+  "about": {
+    "presentacion": "We're a studio of two. Between us, we've worked on commercial games like Everhood, Parkitect and Deer & Boy.",
+    "segunda_linea": "HITWAVE is the first one we're making together.",
+    "pista_ordenador": "(click me!)",
+    "pista_movil": "(tap me!)",
+    "yojhan": {
+      "nombre": "Yojhan",
+      "puesto": "Game design and code",
+      "texto": "Started HITWAVE as his master's thesis and never really stopped."
+    },
+    "sandra": {
+      "nombre": "Sandra",
+      "puesto": "Art and marketing",
+      "texto": "Makes things look nice, then makes sure people see them."
+    }
+  },
+
+  "contacto": {
+    "correo": "contact@chinchillaworks.com",
+    "usuario": "@chinchillaworks",
+    "instagram": "https://www.instagram.com/chinchillaworks/",
+    "tiktok": "https://www.tiktok.com/@chinchillaworks",
+    "youtube": "https://www.youtube.com/@chinchillaworks"
+  },
+
+  "links": {
+    "demo_titulo": "Play HITWAVE",
+    "demo_texto": "Free demo for PC on itch.io",
+    "correo_titulo": "Email us",
+    "web_titulo": "Visit our website",
+    "web_texto": "chinchillaworks.com"
+  },
+
+  "al_compartir": {
+    "_ayuda": "Lo que sale en Google o al pegar un enlace en WhatsApp o Discord. Es lo único que no cambia solo: hay que volver a generar la web.",
+    "portada": "A video game studio of two, currently making HITWAVE.",
+    "hitwave": "Fists-only action seen from above. Chain your hits, fill the power bar and let it all out at once. Free demo for PC.",
+    "about": "A studio of two making HITWAVE. Between us, we have worked on commercial games like Everhood, Parkitect and Deer & Boy.",
+    "links": "Play the HITWAVE demo, follow us or write to us."
+  }
+}
