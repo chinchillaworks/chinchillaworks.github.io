@@ -3,11 +3,35 @@
     "Aquí están todos los textos y enlaces de la web. Cambia solo lo que va entre comillas a la derecha de los dos puntos.",
     "No quites comas ni comillas. Si dentro de un texto necesitas comillas dobles, pon una barra delante, así: \"",
     "Si el archivo tiene un error, la web no se rompe: sale con los textos anteriores.",
-    "Los títulos grandes (Chinchilla, HITWAVE y About us) son dibujos y no se cambian desde aquí."
+    "Los títulos grandes de cada pantalla son dibujos: los de las portadas no se cambian desde aquí, y los de las demás solo cambian al volver a generar la web."
   ],
 
   "portada": {
-    "lema": "A video game studio of two, currently making HITWAVE."
+    "lema": "A video game studio of two, currently making HITWAVE.",
+    "planes": {
+      "titulo": "What's next",
+      "juego": {
+        "titulo": "Finish HITWAVE",
+        "texto": "The demo is about half an hour long. We're turning it into a full game, with new art, new enemies and a story we actually want to tell."
+      },
+      "steam": {
+        "titulo": "Get it on Steam",
+        "texto": "That's where we want to release it. We'll open the store page once the new art is ready. Until then, the demo is free on itch.io."
+      },
+      "ferias": {
+        "titulo": "Go to more events",
+        "texto": "Nothing teaches us more than watching people play. We've taken it to Salón del Videojuego de Madrid, BIG and Gamergy, and we'll post the next dates here."
+      }
+    },
+    "publisher": {
+      "titulo": "Looking for a publisher",
+      "texto": "We have a free demo, a combat system that people at events kept coming back to, and a plan for the rest of the game.",
+      "texto_2": "We're looking for someone to help us with funding, marketing and getting it out there. If that sounds like you, take a strip or write to us.",
+      "cartel_arriba": "Wanted",
+      "cartel_abajo": "A publisher",
+      "cartel_recompensa": "Reward: one very good game",
+      "tira_copiada": "Email copied to clipboard"
+    }
   },
 
   "menu": {
@@ -23,7 +47,89 @@
     "boton_trailer": "Watch the trailer",
     "enlace_trailer": "https://www.youtube.com/watch?v=0DvsxR8JLrw",
     "boton_demo": "Play the free demo",
-    "enlace_demo": "https://yojhan.itch.io/hitwave"
+    "enlace_demo": "https://yojhan.itch.io/hitwave",
+    "juego": {
+      "titulo": "About the game",
+      "texto": "HITWAVE is a top-down beat 'em up where the combo comes first. The longer you keep it going, the stronger you get, and a bad hit costs you part of it.",
+      "texto_2": "Two attack buttons, a guard, a parry and a dash. The hard part isn't the controls: it's reading the group and choosing who to hit next.",
+      "genero": {
+        "titulo": "Genre",
+        "texto": "Top-down beat 'em up"
+      },
+      "plataforma": {
+        "titulo": "Platform",
+        "texto": "PC, with keyboard or controller"
+      },
+      "demo": {
+        "titulo": "Demo",
+        "texto": "About 30 minutes, free on itch.io"
+      },
+      "musica": {
+        "titulo": "Music",
+        "texto": "Featuring Aiko el grupo"
+      },
+      "combo": {
+        "titulo": "Keep the combo alive",
+        "texto": "Every hit fills your power bar, and the fuller it is, the more upgrades kick in. So the best way to stay safe is to keep attacking. If you get hit you lose part of it, not all of it."
+      },
+      "grupo": {
+        "titulo": "Always outnumbered",
+        "texto": "Enemies take turns instead of piling on, and they warn you before the big attacks: that yellow circle means move. Who goes down first is up to you."
+      },
+      "impacto": {
+        "titulo": "Punches you can feel",
+        "texto": "The game freezes for an instant on every good hit, the camera shakes, and time slows down when you parry. We've spent a lot of time on this part."
+      },
+      "modos": {
+        "titulo": "A story and an arcade mode",
+        "texto": "The demo opens with a short prologue and a shelter full of people to talk to. At events we've also been showing an arcade mode: wave after wave, until you can't take any more."
+      }
+    },
+    "como": {
+      "titulo": "How it plays",
+      "golpea": {
+        "titulo": "Hit",
+        "texto": "Chain light and heavy attacks, or branch out from a dash or a parry. No weapons, just fists."
+      },
+      "llena": {
+        "titulo": "Fill the bar",
+        "texto": "Fighting well builds power. Each section of the bar switches on upgrades you've picked."
+      },
+      "gasta": {
+        "titulo": "Spend it or keep it",
+        "texto": "Hold on to your power, or burn it all on a finisher that also heals you."
+      }
+    },
+    "muneco": {
+      "pista": "(hit me!)",
+      "golpes": "hits",
+      "dano": "damage",
+      "mejor": "best"
+    },
+    "ruta": {
+      "titulo": "Roadmap",
+      "nota": "No dates yet. We'd rather show it when it's good.",
+      "hecho": {
+        "titulo": "Done",
+        "punto_1": "Combat system: combos, guard, parry and dash",
+        "punto_2": "Power bar, upgrades and finisher",
+        "punto_3": "Six types of enemies",
+        "punto_4": "Arcade mode, played at events",
+        "punto_5": "Free demo on itch.io"
+      },
+      "curso": {
+        "titulo": "In progress",
+        "punto_1": "Reworking the enemies",
+        "punto_2": "A new look for characters and places",
+        "punto_3": "Writing a new story"
+      },
+      "pendiente": {
+        "titulo": "Backlog",
+        "punto_1": "The full story campaign",
+        "punto_2": "Steam page",
+        "punto_3": "Release on Steam"
+      }
+    }
   },
 
   "about": {
@@ -40,6 +146,19 @@
       "nombre": "Sandra",
       "puesto": "The artist",
       "texto": "No se que ponerte aqui... Tu me diras"
+    },
+    "quienes": {
+      "titulo": "Who's who",
+      "yojhan_1": "I design the game and write the code. HITWAVE started as my master's thesis, and I spent a year building it on my own: the combat, the levels, and the tools I needed to make both.",
+      "yojhan_2": "I care about how a game feels in your hands before anything else. If a punch doesn't feel right, nothing around it matters.",
+      "sandra_1": "I'm the artist. Characters, places, menus: if you can see it, it goes through me.",
+      "sandra_2": "I also look after our social media, so if you write to us there, you'll probably be talking to me."
+    },
+    "donde": {
+      "titulo": "Based in Spain",
+      "texto": "We're a team of two, working from Spain.",
+      "texto_2": "If you see HITWAVE at an event, come and say hi. One of us will be standing right next to it.",
+      "chincheta": "we're here!"
     }
   },
 
