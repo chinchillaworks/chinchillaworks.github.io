@@ -14,8 +14,8 @@ let numeros=[],chispas=[],polvo=[];
 const az=(a,b)=>a+Math.random()*(b-a),lim=(v,a,b)=>Math.max(a,Math.min(b,v)),K=()=>S/260,RAD=()=>S*.3; // RAD: radio de la base
 
 /* ---------- Sonido: hecho aquí mismo, sin archivos ---------- */
-let ac=null,sal=null,ruido=null,mudo=false;try{mudo=localStorage.getItem('sonido')==='no'}catch{}
-function audio(){if(mudo)return null;if(!ac){const X=window.AudioContext||window.webkitAudioContext;if(!X)return null;ac=new X();sal=ac.createDynamicsCompressor();sal.threshold.value=-12;sal.ratio.value=6;sal.connect(ac.destination);
+let ac=null,sal=null,ruido=null;
+function audio(){if(C.mudo?.())return null;if(!ac){const X=window.AudioContext||window.webkitAudioContext;if(!X)return null;ac=new X();sal=ac.createDynamicsCompressor();sal.threshold.value=-12;sal.ratio.value=6;sal.connect(ac.destination);
     ruido=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate);const d=ruido.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
   if(ac.state==='suspended')ac.resume();return ac}
 function tono(f0,f1,dur,vol,tipo='sine',cuando=0){const t=ac.currentTime+cuando,o=ac.createOscillator(),v=ac.createGain();o.type=tipo;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);v.gain.setValueAtTime(vol*A.VOLUMEN,t);v.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(v).connect(sal);o.start(t);o.stop(t+dur+.02)}
@@ -117,8 +117,6 @@ function medir(){const d=Math.min(devicePixelRatio||1,2),w=pista.clientWidth,h=p
 pista.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button,a,.panel'))return;const b=pista.getBoundingClientRect();if(golpear(e.clientX-b.left,e.clientY-b.top)&&e.pointerType==='mouse')e.preventDefault()});
 pista.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=pista.getBoundingClientRect();pista.style.cursor=alcance(e.clientX-b.left,e.clientY-b.top)?'pointer':''});
 let turno=0;q('.pegar').addEventListener('click',()=>{const [x,y]=centro();turno++;golpear(x+(turno%2?-1:1)*S*.12,y+S*.24)}); // con teclado o lector de pantalla
-const altavoz=q('.sonido');function rotular(){pista.classList.toggle('mudo',mudo);const t=altavoz.dataset[mudo?'poner':'quitar'];altavoz.title=t;altavoz.setAttribute('aria-label',t)}
-altavoz.addEventListener('click',()=>{mudo=!mudo;try{localStorage.setItem('sonido',mudo?'no':'si')}catch{}rotular();if(!mudo)sonar('golpe',.6)});rotular();
 function mirar(){const si=C.enVista(pista);if(si&&!vivo){vivo=true;medir();antes=performance.now();requestAnimationFrame(ciclo)}else if(!si&&vivo){vivo=false;perder()}}
 addEventListener('resize',()=>{medir();if(!vivo)pintar()});addEventListener('seccion',mirar);pista.closest('.rollo').addEventListener('scroll',mirar,{passive:true});medir();contar();pintar();mirar();
 window.__muneco={m,combo,golpear,centro,get S(){return S},get aire(){return aire}}; // para las pruebas

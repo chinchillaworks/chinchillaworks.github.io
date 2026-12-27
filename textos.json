@@ -209,7 +209,15 @@
       "yojhan_1": "I design the game and write the code. HITWAVE started as my master's thesis, and I spent a year building it on my own: the combat, the levels, and the tools I needed to make both.",
       "yojhan_2": "I care about how a game feels in your hands before anything else. If a punch doesn't feel right, nothing around it matters.",
       "sandra_1": "I'm the artist. Characters, places, menus: if you can see it, it goes through me.",
-      "sandra_2": "I also look after our social media, so if you write to us there, you'll probably be talking to me."
+      "sandra_2": "I also look after our social media, so if you write to us there, you'll probably be talking to me.",
+      "noche": {
+        "pista": "(pull me!)",
+        "hora": "03:12",
+        "yojhan_1": "I like pineapple on pizza. Yes, really.",
+        "yojhan_2": "I play League of Legends. Please send help.",
+        "yojhan_3": "I own five controllers. I have two hands.",
+        "sandra_1": "(Sandra's still deciding what to confess)"
+      }
     },
     "donde": {
       "titulo": "Based in Spain",
