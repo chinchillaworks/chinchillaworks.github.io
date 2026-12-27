@@ -108,6 +108,7 @@
     },
     "ruta": {
       "titulo": "Roadmap",
+      "ahora": "now",
       "nota": "No dates yet. We'd rather show it when it's good.",
       "hecho": {
         "titulo": "Done",
@@ -128,6 +129,62 @@
         "punto_1": "The full story campaign",
         "punto_2": "Steam page",
         "punto_3": "Release on Steam"
+      },
+      "mapa": {
+        "pista": "(open me!)",
+        "portada": "How we got here",
+        "aqui": "we are here!",
+        "viaje": {
+          "idea": {
+            "titulo": "The idea",
+            "texto": "Hades with Arkham's combat"
+          },
+          "reinicio": {
+            "titulo": "Start over",
+            "texto": "threw the combat away"
+          },
+          "nombre": {
+            "titulo": "HITWAVE!"
+          },
+          "cancion": {
+            "titulo": "Aiko el grupo",
+            "texto": "asked for a song. they said yes!!"
+          },
+          "tfm": {
+            "titulo": "Master's thesis",
+            "texto": "9.5 out of 10"
+          },
+          "ferias": {
+            "titulo": "First events",
+            "texto": "fighting over the high score"
+          },
+          "sandra": {
+            "titulo": "Sandra joins",
+            "texto": "now there's two of us"
+          },
+          "cambio": {
+            "titulo": "The big rework",
+            "texto": "new art, new enemies"
+          },
+          "steam": {
+            "titulo": "Steam page",
+            "texto": "when the new art's ready"
+          },
+          "historia": {
+            "titulo": "The full story",
+            "texto": "still writing it"
+          },
+          "final": {
+            "titulo": "Release",
+            "texto": "no idea how far"
+          }
+        },
+        "notas": {
+          "nombre": "Fight Academy",
+          "foto": "pow!",
+          "escala": "1 cm : 1 punch",
+          "firma": "Chinchilla"
+        }
       }
     }
   },
