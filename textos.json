@@ -202,14 +202,14 @@
     "sandra": {
       "nombre": "Sandra",
       "puesto": "The artist",
-      "texto": "No se que ponerte aqui... Tu me diras"
+      "texto": "We met at a convention, I like making art, and here I am."
     },
     "quienes": {
       "titulo": "Who's who",
       "yojhan_1": "I design the game and write the code. HITWAVE started as my master's thesis, and I spent a year building it on my own: the combat, the levels, and the tools I needed to make both.",
       "yojhan_2": "I care about how a game feels in your hands before anything else. If a punch doesn't feel right, nothing around it matters.",
-      "sandra_1": "I'm the artist. Characters, places, menus: if you can see it, it goes through me.",
-      "sandra_2": "I also look after our social media, so if you write to us there, you'll probably be talking to me.",
+      "sandra_1": "I'm the artist. Characters, places, menus: if you can see it, it goes through me. I like drawing, painting and making things look nice, so I guess making games is a pretty good fit.",
+      "sandra_2": "I also take care of our socials, so I'm probably the one you'll find lurking around there.",
       "noche": {
         "pista": "(pull me!)",
         "hora": "03:12",
