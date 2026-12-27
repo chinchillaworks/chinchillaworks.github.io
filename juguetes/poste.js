@@ -29,7 +29,8 @@ function volar(t){const m=M;if(!m)return;const h=Math.max(0,Math.min(.033,(t-m.t
   const p=m.p,q=1-p;papel.style.transform=`translate(${m.x0*q}px,${m.y0*q+m.y-Math.sin(Math.PI*Math.min(1,Math.max(0,p)))*30}px) perspective(1400px) rotateX(${m.rx*p}deg) rotateY(${m.ry*p}deg) rotate(${90*q-2.5*p+m.g}deg) scale(${m.e0+(1-m.e0)*p})`;
   velo.style.opacity=m.cae?Math.max(0,.88-m.y/innerHeight*1.6):Math.min(1,p)*.88;
   if(m.cae&&m.y>innerHeight*.75){mano.classList.remove('si');velo.style.opacity=papel.style.transform='';M=null;const queda=tiras.filter(t=>!t.classList.contains('cogida'));
-    if(!queda.length)setTimeout(reponer,700);else{for(const t of tiras)t.tabIndex=-1;queda[0].tabIndex=0;if(document.activeElement===papel||document.activeElement===document.body)queda[0].focus({preventScroll:true,focusVisible:false})}return}
+    for(const t of tiras)t.tabIndex=-1;if(queda[0])queda[0].tabIndex=0; // si no queda ninguna, el cartel sigue vacío hasta que se sale de la sección
+    if(document.activeElement===papel||document.activeElement===document.body)(queda[0]||poste.closest('.sec').querySelector('a'))?.focus({preventScroll:true,focusVisible:false});return}
   requestAnimationFrame(volar)}
 function reponer(){for(const [i,t] of tiras.entries()){t.classList.toggle('cogida',faltan[i]);t.tabIndex=i===faltan.indexOf(false)?0:-1}}
 for(const o of est)o.el.addEventListener('click',()=>coger(o));
