@@ -7,9 +7,7 @@ function preparar(){if(ac)return;const X=window.AudioContext||window.webkitAudio
   for(const [k,b] of Object.entries(DATOS)){const t=atob(b),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);listos[k]=new Promise((si,no)=>ac.decodeAudioData(u.buffer,si,no)).catch(()=>null)}}
 /* El navegador no deja sonar nada hasta el primer clic: con él se dejan preparados */
 for(const n of['pointerdown','keydown'])addEventListener(n,()=>{if(!mudo){preparar();if(ac?.state==='suspended')ac.resume()}},{capture:true,passive:true});
-/* En móviles Android, además, un toque de vibración muy corto: ms de cada sonido */
-const VIBRA={coger:8,clavar:10,arrancar:[6,20,8],mapa:8,lampara:14};
-async function suena(k,{vol=1,tono=1,en=0}={}){if(mudo)return;if(VIBRA[k]&&!C.quieto())setTimeout(()=>{try{navigator.vibrate?.(VIBRA[k])}catch{}},en*1000);preparar();if(!ac)return;const cuando=ac.currentTime+en,b=await listos[k];if(!b||mudo)return;
+async function suena(k,{vol=1,tono=1,en=0}={}){if(mudo)return;preparar();if(!ac)return;const cuando=ac.currentTime+en,b=await listos[k];if(!b||mudo)return;
   const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=tono*(.96+Math.random()*.08);g.gain.value=vol;s.connect(g).connect(sal);s.start(Math.max(cuando,ac.currentTime))}
 function rotular(){document.documentElement.classList.toggle('mudo',mudo);const t=boton.dataset[mudo?'poner':'quitar'];boton.title=t;boton.setAttribute('aria-label',t)}
 boton.addEventListener('click',()=>{mudo=!mudo;try{localStorage.setItem('sonido',mudo?'no':'si')}catch{}rotular();suena('desplegar')});rotular();

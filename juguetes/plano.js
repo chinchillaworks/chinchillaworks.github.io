@@ -6,7 +6,7 @@ let foto=null;const pedir=()=>foto??=(()=>{const f=new Image;f.src=getComputedSt
 const DURA=1.25,N=hojas.length;let M=null,abriendo=false; // DURA: segundos que tarda en abrirse
 const tramo=(p,a,b)=>Math.max(0,Math.min(1,(p-a)/(b-a))),suave=t=>t<.5?4*t*t*t:1-(2-2*t)**3/2,frena=t=>1-(1-t)**3;
 function mide(){ // el mapa abierto ocupa la pantalla; si así no se lee (móvil), se queda grande y se desliza
-  const rem=parseFloat(getComputedStyle(document.documentElement).fontSize),W=innerWidth,H=innerHeight,anc=H>W?H*.68*1340/531:Math.min(Math.max(W*.93,1080),(H-rem*4)*1340/531),w=Math.round(anc/N),ancho=w*N,mx=Math.round(ancho<=W?(W-ancho)/2:W*.05);lienzo.style.overflowX=ancho<=W?'hidden':'';
+  const rem=parseFloat(getComputedStyle(document.documentElement).fontSize),W=innerWidth,H=innerHeight,anc=Math.min(Math.max(W*.93,1080),(H-rem*4)*1340/531),w=Math.round(anc/N),ancho=w*N,mx=Math.round(ancho<=W?(W-ancho)/2:W*.05);lienzo.style.overflowX=ancho<=W?'hidden':'';
   paq.style.width=w+'px';paq.style.height=Math.round(w*535/(1340/6))+'px';mesa.style.width=ancho+mx*2+'px';paq.style.left=mx+'px';const alto=paq.offsetHeight;entero.style.cssText=`left:${mx}px;top:${Math.round((H-alto)/2)}px;width:${ancho}px;height:${alto}px`;return{w,h:alto,mx,W,H,cabe:ancho<=W}}
 function coloca(){const m=M,p=m.p,{w,h,mx,W,H}=m,vuelo=suave(tramo(p,0,.46)),abre=tramo(p,.38,1);
   const cx=mx+w/2,cy=Math.round((H-h)/2)+h/2,medio=W/2,x=m.x0+(medio-m.x0)*vuelo,xf=x+(cx-x)*suave(abre),y=m.y0+(cy-m.y0)*vuelo-Math.sin(Math.PI*vuelo)*H*.04,e=m.e0+(1-m.e0)*vuelo;
@@ -18,10 +18,8 @@ function coloca(){const m=M,p=m.p,{w,h,mx,W,H}=m,vuelo=suave(tramo(p,0,.46)),abr
 function paso(t){const m=M;if(!m)return;const h=Math.min(.033,(t-m.t)/1000);m.t=t;m.q+=(m.va>0?1:-1.35)*h/DURA;m.q=Math.max(0,Math.min(1,m.q));if(C.quieto())m.q=m.va>0?1:0;
   m.p=m.q;coloca();
   if(m.va<0&&m.q===0){capa.classList.remove('si');C.tapado=false;plano.classList.remove('fuera');M=null;plano.focus({preventScroll:true,focusVisible:false});return}
-  if(m.va>0&&m.q===1){m.vivo=false;capa.classList.add('abierto');if(!m.cabe)asoma();return}
+  if(m.va>0&&m.q===1){m.vivo=false;capa.classList.add('abierto');return}
   requestAnimationFrame(paso)}
-/* En el móvil no cabe entero: al abrirse se mueve un poco solo, para que se vea que sigue */
-function asoma(){if(C.quieto())return;const t0=performance.now();let sigue=true;lienzo.addEventListener('pointerdown',()=>sigue=false,{once:true});const f=t=>{const k=(t-t0-250)/1100;if(!sigue||!M||M.va<0||k>=1)return;if(k>0)lienzo.scrollLeft=Math.sin(Math.PI*k)**2*innerWidth*.22;requestAnimationFrame(f)};requestAnimationFrame(f)}
 function andar(){if(!M.vivo){M.vivo=true;M.t=performance.now();requestAnimationFrame(paso)}}
 async function abrir(){if(M||abriendo)return;abriendo=true;await Promise.race([pedir(),new Promise(f=>setTimeout(f,1200))]);abriendo=false;const d=plano.querySelector('.doblado'),b=d.getBoundingClientRect();capa.classList.add('si');C.tapado=true;C.suena?.('mapa',{vol:.8});for(const [i,t] of[.98,1.06,1.14].entries())C.suena?.('desplegar',{vol:.75,tono:t,en:DURA*(.56+i*.1)});lienzo.scrollLeft=0;const m=mide();
   M={...m,q:0,p:0,va:1,vivo:false,x0:(b.left+b.right)/2,y0:(b.top+b.bottom)/2,e0:d.offsetHeight/m.h,r0:parseFloat(getComputedStyle(plano).getPropertyValue('--g'))};
