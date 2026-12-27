@@ -398,9 +398,11 @@ html,body{overscroll-behavior:none}
 .tarjetas li a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.62rem 1.25rem .7rem;background:var(--f);color:var(--c,var(--tinta));text-decoration:none;font-size:1.17rem;line-height:1.2;clip-path:polygon(.4% 2%,99.8% 0,100% 98%,0 100%)}
 .tarjetas a:focus-visible{outline:3px solid;outline-offset:-7px}
 .tarjetas b{font-weight:800}.tarjetas b span{display:block;font-weight:500;font-size:.9rem;margin-top:.1rem}.tarjetas .ico{width:1.65rem;height:1.65rem}
-.tarjetas li:nth-child(1){--f:var(--petroleo);--c:var(--crema);--g:-1.2deg;grid-column:1/-1}.tarjetas li:nth-child(1) a{font-size:1.5rem;padding:1.05rem 1.25rem 1.1rem 1.7rem;box-shadow:inset .55rem 0 0 var(--rojo)}
+.tarjetas li:nth-child(1){--f:var(--petroleo);--c:var(--crema);--g:0deg;grid-column:1/-1}.tarjetas li:nth-child(1) a{font-size:1.5rem;padding:1.05rem 1.25rem 1.1rem 1.7rem;box-shadow:inset .55rem 0 0 var(--rojo)}
 .tarjetas li:nth-child(1) :is(b span,.ico){color:var(--amarillo)}
-.tarjetas li:nth-child(2){--f:var(--manteca);--g:.8deg}.tarjetas li:nth-child(3){--f:var(--lila);--g:-.6deg}.tarjetas li:nth-child(4){--f:#ff9fb0;--g:.7deg}.tarjetas li:nth-child(5){--f:var(--crema);--g:-.7deg}.tarjetas li:nth-child(6){--f:var(--crema);--g:.5deg;grid-column:1/-1}
+.tarjetas li:nth-child(2){--f:var(--manteca);--g:.8deg}.tarjetas li:nth-child(3){--f:var(--lila);--g:-.6deg}.tarjetas li:nth-child(4){--f:#ff9fb0;--g:.7deg}.tarjetas li:nth-child(5){--f:var(--crema);--g:-.7deg}.tarjetas li:nth-child(6){--f:var(--crema);--g:0deg;grid-column:1/-1}
+/* Los dos largos van rectos, como el logo, y enmarcan a los cuatro torcidos del medio */
+@media (hover:hover){.tarjetas li:is(:first-child,:last-child):hover:not(:active){translate:0 -3px}}
 @media (max-aspect-ratio:1/1){.tarjetas{max-width:26rem}.tarjetas ul{grid-template-columns:1fr}.tarjetas li{grid-column:1/-1}}
 /* El menú solo sale aquí si hay sitio; si no, el logo ya lleva a la portada */
 @media (min-aspect-ratio:1/1) and (min-height:481px){#links .dentro{padding-top:var(--cab)}}
