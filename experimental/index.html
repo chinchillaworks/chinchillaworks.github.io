@@ -226,7 +226,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
    Cada una ocupa al menos la pantalla. Si es más larga se lee deslizando y, al acabarla, se pasa a la siguiente (lo lleva el script) */
 html,body{overscroll-behavior:none}
 .rollo{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;scroll-snap-type:y mandatory;overscroll-behavior:none}.rollo::-webkit-scrollbar{display:none}
-.rollo.libre,.tactil .rollo{scroll-snap-type:none}.rollo.fijo{overflow:hidden}
+.rollo.libre{scroll-snap-type:none}.rollo.fijo{overflow:hidden}
 .sec{position:relative;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always}
 .portada{height:100dvh}.portada .dentro{overflow:clip}
 .dia{background:var(--fondo);color:var(--letra,var(--tinta))}
@@ -513,9 +513,16 @@ html,body{overscroll-behavior:none}
 @media (max-aspect-ratio:1/1),(max-height:480px){.en-links .barra{display:none}}
 
 /* ---------- Móvil: lo que solo cambia con el dedo o con la pantalla de pie ----------
-   .tactil: pantalla táctil; .sin-portada: ya se ha bajado de la portada. El scroll lo lleva el script, de sección en sección */
-.tactil{-webkit-tap-highlight-color:transparent}.tactil :is(a,button){touch-action:manipulation}
-.tactil .rollo,.tactil .rollo *{touch-action:pan-x pinch-zoom}.tactil .ring *,.tactil .ring{touch-action:pinch-zoom}.tactil .rollo .tirador,.tactil .rollo .fuera *{touch-action:none}
+   .tactil: pantalla táctil; .sin-portada: ya se ha bajado de la portada */
+.tactil{-webkit-tap-highlight-color:transparent}
+.tactil .rollo{overflow:hidden;overflow:clip;scroll-snap-type:none}.tren{position:relative;will-change:transform}
+.tactil .sec{height:100dvh;min-height:0}.tactil .dia>canvas{position:absolute;inset:0;height:100%;margin:0}
+/* Dentro de la sección desliza el navegador. Bajo el menú el contenido se funde: el fondo no se mueve, así que basta una máscara */
+.corre{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:none;scrollbar-width:none;-webkit-mask:linear-gradient(#0000 calc(var(--cab) - .9rem),#000 calc(var(--cab) + .15rem));mask:linear-gradient(#0000 calc(var(--cab) - .9rem),#000 calc(var(--cab) + .15rem))}.corre::-webkit-scrollbar{display:none}.fijo .corre{overflow:hidden}
+.hilera{position:relative;min-height:100%}
+/* La pestaña y el borde de la siguiente no asoman hasta llegar al final de esta */
+.tactil .lengueta,.tactil .dia::before{transition:transform .3s cubic-bezier(.3,1.3,.5,1),opacity .12s}.tactil .queda-seccion+.dia .lengueta{transform:translateY(80%);opacity:0;pointer-events:none}.tactil .queda-seccion+.dia::before{opacity:0}
+.tactil .rollo,.tactil .portada *{touch-action:pan-x pinch-zoom}.tactil .corre,.tactil .corre *{touch-action:pan-x pan-y pinch-zoom}.tactil .rollo .globo canvas{touch-action:pan-y pinch-zoom}.tactil .rollo .tirador,.tactil .rollo .fuera *{touch-action:none}
 /* Lo que se toca responde al momento: se encoge un pelín bajo el dedo */
 .tactil :is(.boton,.contacto a,.lengueta span,.barra a){transition:scale .18s cubic-bezier(.3,1.8,.5,1)}.tactil :is(.boton,.contacto a,.barra a):active,.tactil .lengueta:active span{scale:.94}
 @media (max-aspect-ratio:1/1){
@@ -945,7 +952,7 @@ const co=Math.cos(GIRO*Math.PI/180),se=Math.sin(GIRO*Math.PI/180);
 function pintar(t,dt=0){ // dt=0: solo dibuja, sin mover los papelitos
   const cx=W/2,cy=H/2,R=Math.hypot(W,H)/2+LADO;
   const gira=(X,Y)=>[(X-cx)*co+(Y-cy)*se,-(X-cx)*se+(Y-cy)*co]; // ratón en el eje girado
-  for(const l of lienzos){if(!(l.visto=seVe(l.h)))continue;const oy=l.c.getBoundingClientRect().top,[mx,my]=gira(raton.X,raton.Y-oy),[nx,ny]=gira(raton.pX,raton.pY-oy),sx=dt?mx-nx:0,sy=dt?my-ny:0,sl=sx*sx+sy*sy||1; // oy: con el scroll a medias, el lienzo no empieza arriba
+  for(const l of lienzos){if(!(l.visto=seVe(l.h)||l.h===vecina))continue;const oy=l.c.getBoundingClientRect().top,[mx,my]=gira(raton.X,raton.Y-oy),[nx,ny]=gira(raton.pX,raton.pY-oy),sx=dt?mx-nx:0,sy=dt?my-ny:0,sl=sx*sx+sy*sy||1; // oy: con el scroll a medias, el lienzo no empieza arriba
    
     const g=l.g,dx=t*l.v;g.clearRect(0,0,W,H);g.save();g.translate(cx,cy);g.rotate(GIRO*Math.PI/180);g.fillStyle=l.col;g.beginPath();
     const c0=Math.floor((-R-dx)/LADO),c1=Math.ceil((R-dx)/LADO),f1=Math.ceil(R/LADO);
@@ -968,7 +975,7 @@ function pintar(t,dt=0){ // dt=0: solo dibuja, sin mover los papelitos
 /* La franja de debajo del menú copia el fondo de la sección que hay detrás (tapada): su color y, encima, el mismo trozo de su lienzo. No baja más allá del final de esa sección, para no tapar la pestaña de la siguiente */
 const franja=document.querySelector('.franja'),pincel=franja.getContext('2d');let tapada=null;
 function franjear(){if(!tapada||!W)return;const l=lienzos.find(l=>l.h===tapada);if(!l)return;const g=pincel,q=l.c.getBoundingClientRect(),fin=tapada.getBoundingClientRect().bottom-(tapada.nextElementSibling?.querySelector('.lengueta')?.offsetHeight||0),e=getComputedStyle(l.c).opacity;
-  g.clearRect(0,0,W,H);g.globalAlpha=1;g.save();g.beginPath();g.rect(0,0,W,fin);g.clip();g.fillStyle=tapada.classList.contains('dia')?getComputedStyle(tapada).backgroundColor:{home:'#fff3dc',hitwave:'#063542',about:'#cdb9f5'}[pagina().el.id];g.fillRect(0,0,W,H);g.globalAlpha=+e;g.drawImage(l.c,0,q.top,W,q.height);g.restore()}
+  g.clearRect(0,0,W,H);g.globalAlpha=1;g.save();g.beginPath();g.rect(0,0,W,fin);g.clip();g.fillStyle=getComputedStyle(tapada).backgroundColor;g.fillRect(0,0,W,H);g.globalAlpha=+e;g.drawImage(l.c,0,q.top,W,q.height);g.restore()}
 franja.addEventListener('transitionend',()=>{if(!raiz.classList.contains('larga'))tapada=null});
 /* Un golpe en x,y: los cuadros de alrededor salen despedidos y vuelven */
 function sacudir(x,y,fuerza){if(quieto)return;const l=lienzos.find(l=>l.h===pagina().secs[pagina().n]);if(!l)return;y-=l.c.getBoundingClientRect().top;
@@ -992,7 +999,7 @@ raiz.addEventListener('pointerleave',()=>activar(null));
 let andando=false,antesMs=0;
 function arrancar(){if(andando||quieto)return;andando=true;antesMs=performance.now();requestAnimationFrame(ciclo)}
 /* Con el mapa abierto delante (tapado) el fondo se frena poco a poco hasta pararse, y al cerrarlo arranca igual, desde donde estaba */
-let marcha=1,deslizando=0,salta=false; // deslizando: hasta cuándo se deja quieto el fondo por el scroll con el dedo
+let marcha=1,deslizando=0,salta=false,vecina=null; // deslizando: hasta cuándo se deja quieto el fondo mientras se pasa de sección; vecina: la que está a punto de asomar
 function ciclo(ms){if(quieto){andando=false;return}const real=Math.max(0,Math.min(.05,(ms-antesMs)/1000));if(tactil&&(ms<deslizando||(salta=!salta)&&raton.F<.02&&!raton.f)){if(ms<deslizando){antesMs=ms;if(lienzos.some(l=>!l.visto&&seVe(l.h)))pintar(reloj,0)}requestAnimationFrame(ciclo);return}antesMs=ms;marcha+=((chinchilla.tapado?0:1)-marcha)*(1-Math.exp(-real/(chinchilla.tapado?.08:.35)));
   if(chinchilla.tapado&&marcha<.02){requestAnimationFrame(ciclo);return}const dt=real*marcha;reloj+=dt;const k=s=>1-Math.exp(-dt/s);
   raton.pX=raton.X;raton.pY=raton.Y;raton.X+=(raton.x-raton.X)*k(SEGUIR);raton.Y+=(raton.y-raton.Y)*k(SEGUIR);raton.F+=(raton.f-raton.F)*k(ENTRAR);pintar(reloj,dt);requestAnimationFrame(ciclo)}
@@ -1013,12 +1020,22 @@ function ir(id){if(id===ruta()){irA(0);return}if(!conRutas){location.hash=id;ret
 const paginas=[inicio,...hojas].map(el=>{const rollo=el.querySelector('.rollo');return{el,rollo,secs:rollo?[...rollo.children]:[el],n:0}}),pagina=()=>paginas.find(p=>p.el===(actual||inicio));
 const ini=(p,i)=>p.secs[i].offsetTop,fin=(p,i)=>Math.max(ini(p,i),ini(p,i)+p.secs[i].offsetHeight-p.rollo.clientHeight); // primera y última posición en la que la sección llena la pantalla
 const puntos=document.querySelector('.puntos');
+/* Con el dedo, las secciones miden justo una pantalla y van en un .tren, que se mueve con transform. Lo que no cabe en una se desliza dentro de ella, en su .corre, con el scroll del móvil.
+   y: por dónde va el tren; mov: animación en marcha; va: sección a la que se está yendo. .queda-seccion: aún queda sección por debajo, así que la pestaña de la siguiente espera escondida */
+if(tactil)for(const p of paginas)if(p.rollo){
+  p.tren=document.createElement('div');p.tren.className='tren';p.rollo.append(p.tren);p.tren.append(...p.secs);p.y=0;p.mov=p.va=null;
+  for(const s of p.secs){if(!s.classList.contains('dia'))continue;const c=s.corre=document.createElement('div'),d=document.createElement('div');c.className='corre';d.className='hilera';c.append(d);
+    d.append(...[...s.children].filter(e=>!e.matches('.lengueta,canvas')));s.append(c);s.mide=()=>s.classList.toggle('queda-seccion',resto(s,1)>20);
+    c.addEventListener('scroll',()=>{s.mide();p.rollo.dispatchEvent(new Event('scroll'))},{passive:true});new ResizeObserver(s.mide).observe(d)}}
+const resto=(s,d)=>!s.corre?0:d>0?s.corre.scrollHeight-s.corre.clientHeight-s.corre.scrollTop:s.corre.scrollTop; // cuánto falta por ver de una sección, hacia abajo (1) o hacia arriba (-1)
+const alto=p=>p.tren?p.y:p.rollo.scrollTop;
+function poner(p,y){p.y=y;p.tren.style.transform=`translate3d(0,${-y}px,0)`}
+function colocar(p,i){if(!p.tren){p.rollo.scrollTop=ini(p,i);return}p.mov?.m.cancel();p.mov=p.va=null;for(const s of p.secs)if(s.corre)s.corre.scrollTop=0;poner(p,ini(p,i))}
 /* Mira qué hay a la altura del menú, del centro y de abajo, y pone el color, los cuadritos y lo que dependa de ello */
-function situar(){const p=pagina(),y=p.rollo?p.rollo.scrollTop:0,h=innerHeight,en=q=>{let k=0;if(p.rollo)p.secs.forEach((s,i)=>{if(s.offsetTop<=y+q)k=i});return k},osc=i=>'oscura'in p.secs[i].dataset,cab=document.querySelector('.barra').offsetHeight;
+function situar(){const p=pagina(),y=p.rollo?alto(p):0,h=innerHeight,en=q=>{let k=0;if(p.rollo)p.secs.forEach((s,i)=>{if(s.offsetTop<=y+q)k=i});return k},osc=i=>'oscura'in p.secs[i].dataset,cab=document.querySelector('.barra').offsetHeight;
   const arriba=en(cab*.5),n=en(h*.5),cambia=n!==p.n||puntos.de!==p;p.n=n;
   const c=raiz.classList;c.toggle('oscura',osc(arriba));c.toggle('oscura-medio',osc(n));c.toggle('oscura-abajo',osc(en(h*.95)));c.toggle('bajada',arriba>0);
-  const depie=tactil||innerHeight>innerWidth,larga=p.rollo&&(depie?y>(arriba?0:h*.1):arriba>0&&y>ini(p,arriba)+8&&fin(p,arriba)>ini(p,arriba)+30);c.toggle('larga',!!larga);c.toggle('sin-portada',!!p.rollo&&y>h*.3); // en el móvil la franja sale siempre que pasa algo por debajo
-  if(larga)tapada=p.secs[arriba];franjear();
+  const larga=p.rollo&&!p.tren&&arriba>0&&y>ini(p,arriba)+8&&fin(p,arriba)>ini(p,arriba)+30;c.toggle('larga',!!larga);c.toggle('sin-portada',!!p.rollo&&y>h*.3);if(larga)tapada=p.secs[arriba];franjear();
   puntos.hidden=!p.rollo;if(!cambia)return;
   if(puntos.de!==p){puntos.de=p;puntos.replaceChildren(...(p.rollo?p.secs:[]).map((s,i)=>{const b=document.createElement('button');b.type='button';b.addEventListener('click',()=>irA(i));const o=document.createElement('span');o.className='nombre';b.append(o);return b}))}
   [...puntos.children].forEach((b,i)=>{const t=i?p.secs[i].getAttribute('aria-label'):p.el.getAttribute('aria-label')||'Chinchilla';b.firstChild.textContent=t;b.setAttribute('aria-label',t);i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
@@ -1027,61 +1044,66 @@ function situar(){const p=pagina(),y=p.rollo?p.rollo.scrollTop:0,h=innerHeight,e
    DURA: ms que tarda en pasar de una a otra */
 let viaje=0,destino=null; // viaje: animación en marcha; destino: a dónde va el avance dentro de una sección
 const DURA=720,suave=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function parar(r){cancelAnimationFrame(viaje);viaje=0;destino=null;rumbo=null;r.classList.remove('libre','fijo')}
+function parar(r){cancelAnimationFrame(viaje);viaje=0;destino=null;r.classList.remove('libre','fijo')}
 function llevar(y,sale=false){const r=pagina().rollo,y0=r.scrollTop,t0=performance.now();parar(r);if(Math.abs(y-y0)<1)return false;soltar();if(quieto){r.scrollTop=y;return true}
   r.classList.add('libre');const T=DURA*Math.min(1.5,Math.max(.75,Math.sqrt(Math.abs(y-y0)/innerHeight)));
   const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/T));r.scrollTop=y0+(y-y0)*(sale?1-Math.pow(1-k,3):suave(k)); // sale: ya venía en movimiento, solo frena
     if(k<1)viaje=requestAnimationFrame(f);else{r.scrollTop=y;parar(r)}};viaje=requestAnimationFrame(f);return true}
-function irA(i,final=false,sale=false){const p=pagina();if(!p.rollo||i<0||i>=p.secs.length)return false;const va=llevar(final?fin(p,i):ini(p,i),sale);rumbo=viaje?i:null;return va}
-function avanzar(d){const p=pagina(),r=p.rollo,a=ini(p,p.n),b=fin(p,p.n);
+/* Paso de una sección a otra. Es un muelle sin rebote que sale a la velocidad v (px/ms) que llevaba el dedo; se calcula entero de antemano y lo mueve la gráfica, así que no da tirones aunque el script esté ocupado */
+const TIRON=.22,PASA=.13,GOMA=.28; // px/ms a partir de los que basta un gesto rápido; parte de la pantalla que hay que arrastrar si se va despacio; cuánto cede el tope
+function preparar(p,i,d){const s=p.secs[i];if(s?.corre){s.corre.scrollTop=d>0?0:s.corre.scrollHeight;s.mide()}} // hacia abajo se entra por el principio; hacia arriba, por el final
+function viajar(p,i,v=0){const y1=ini(p,i),e0=p.y-y1,a=Math.abs(e0),s=-Math.sign(e0);p.va=i;if(quieto||a<1){poner(p,y1);p.mov=p.va=null;situar();return}
+  const u=Math.max(0,s*v),W=Math.min(.022,Math.max(.0085,u/a)),b=s*Math.min(u,W*a)+W*e0,e=k=>(e0+b*k)*Math.exp(-W*k),K=[];let T=0;
+  for(;;T+=1000/60){const q=e(T);if(T>1500||T>80&&Math.abs(q)<.5)break;K.push({transform:`translate3d(0,${(-y1-q).toFixed(2)}px,0)`})}
+  K.push({transform:`translate3d(0,${-y1}px,0)`});poner(p,y1);p.y=y1+e0;const m=p.tren.animate(K,{duration:T,easing:'linear'}),mov=p.mov={m,queda:()=>e(Math.min(T,+m.currentTime||0))};
+  const f=()=>{if(p.mov!==mov)return;const fin=m.playState==='finished',q=fin?0:mov.queda();p.y=y1+q;if(Math.abs(q)>8)deslizando=performance.now()+60;if(fin)p.mov=p.va=null;if(p===pagina())situar();if(!fin)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function irA(i,final=false,sale=false){const p=pagina();if(!p.rollo||i<0||i>=p.secs.length)return false;
+  if(p.tren){if(p.mov)frenar(p);if(i===p.n&&Math.abs(p.y-ini(p,i))<2){p.secs[i].corre?.scrollTo({top:0,behavior:quieto?'auto':'smooth'});return true}preparar(p,i,final?-1:1);soltar();asomar(p,i);viajar(p,i);return true}
+  return llevar(final?fin(p,i):ini(p,i),sale)}
+function avanzar(d){const p=pagina();if(p.tren){p.secs[p.n].corre.scrollBy({top:d,behavior:quieto?'auto':'smooth'});return}const r=p.rollo,a=ini(p,p.n),b=fin(p,p.n);
   if(destino===null){parar(r);destino=r.scrollTop;r.classList.add('libre');let antes=performance.now();
     const f=t=>{const h=Math.max(0,Math.min(.05,(t-antes)/1000)),q=destino-r.scrollTop,m=q*(1-Math.exp(-14*h));antes=t;
       if(Math.abs(q)>1.5){r.scrollTop+=Math.abs(m)<1?Math.sign(q):m;viaje=requestAnimationFrame(f)}else{r.scrollTop=destino;parar(r)}};viaje=requestAnimationFrame(f)}
   destino=Math.max(a,Math.min(b,destino+d));if(quieto){r.scrollTop=destino;parar(r)}}
-const queda=d=>{const p=pagina();if(!p.rollo)return false;const y=destino??p.rollo.scrollTop;return d>0?y<fin(p,p.n)-3:y>ini(p,p.n)+3}; // ¿falta algo por ver en esa dirección?
+const queda=d=>{const p=pagina();if(!p.rollo)return false;if(p.tren)return resto(p.secs[p.n],d)>2;const y=destino??p.rollo.scrollTop;return d>0?y<fin(p,p.n)-3:y>ini(p,p.n)+3}; // ¿falta algo por ver en esa dirección?
 let espera=0,ultima=0,fuerza=0; // la inercia del trackpad sigue mandando rueda un rato: solo cuenta un gesto nuevo
 addEventListener('wheel',e=>{const p=pagina();if(!p.rollo||e.ctrlKey||e.target.closest?.('.panel'))return;e.preventDefault();if(F||e.target.closest?.('.mano'))return;
   const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?innerHeight:1);if(Math.abs(d)<2||Math.abs(d)<Math.abs(e.deltaX))return;
   const t=e.timeStamp,nuevo=t-ultima>170||Math.abs(d)>fuerza*1.5+6||Math.abs(d)>=90&&Math.abs(d)===fuerza;ultima=t;fuerza=Math.abs(d);
-  if(viaje&&destino===null)return; // ya está pasando a otra
+  if(viaje&&destino===null||p.mov)return; // ya está pasando a otra
   if(queda(d)){avanzar(d);espera=t+260;return}
   if(t<espera||!nuevo||destino!==null)return;if(irA(p.n+Math.sign(d),d<0))espera=t+DURA+120},{passive:false});
-/* Con el dedo, igual que con la rueda: dentro de una sección larga se desliza normal, en su borde se para, y hace falta un gesto nuevo para
-   pasar a la siguiente. Un gesto, una sección. Lo lleva todo el script (el navegador no hace scroll), así que no hay dos que se peleen.
-   HOLGURA: px de sobra que no cuentan como sección larga; PASA: parte de la pantalla que hay que arrastrar para pasar despacio;
-   TIRON: px/ms a partir de los que basta un gesto rápido; GOMA: cuánto cede el borde cuando aún no toca pasar; RAPIDEZ: del encaje; ROCE: ms que dura la inercia */
-const HOLGURA=40,PASA=.16,TIRON=.25,GOMA=.22,RAPIDEZ=15,ROCE=330;
-let rumbo=null,g=null,arrastro=0; // rumbo: sección a la que se está yendo; g: gesto en marcha
-function encajar_en(y,v,i){const r=pagina().rollo,e0=r.scrollTop-y,W=RAPIDEZ/1000,v0=Math.max(-W*Math.abs(e0),Math.min(W*Math.abs(e0),v)),t0=performance.now();parar(r);if(quieto||Math.abs(e0)<.5){r.scrollTop=y;return}
-  rumbo=i;const f=t=>{const k=Math.max(0,t-t0),e=(e0+(v0+W*e0)*k)*Math.exp(-W*k);if(Math.abs(e)<.6&&k>60){r.scrollTop=y;parar(r)}else{r.scrollTop=y+e;viaje=requestAnimationFrame(f)}};viaje=requestAnimationFrame(f)} // muelle sin rebote que conserva la velocidad del dedo
-function inercia(v,a,b,i){const r=pagina().rollo,y0=r.scrollTop,t0=performance.now();parar(r);if(quieto)return;rumbo=i;
-  const f=t=>{const k=Math.max(0,t-t0),q=y0+v*ROCE*(1-Math.exp(-k/ROCE)),y=Math.max(a,Math.min(b,q));r.scrollTop=y;if(y!==q||Math.abs(v)*Math.exp(-k/ROCE)<.02)parar(r);else viaje=requestAnimationFrame(f)};viaje=requestAnimationFrame(f)}
-addEventListener('touchstart',e=>{raiz.classList.add('tactil');const p=pagina(),r=p.rollo;
-  if(e.touches.length>1){if(g?.eje)soltarDedo();g=null;return}
-  g=null;if(!r||F||r.classList.contains('fijo')||e.target.closest?.('.mano,.panel,.tirador'))return;
-  const i=viaje&&rumbo!==null?rumbo:p.n;if(viaje)parar(r);const y=r.scrollTop,a=ini(p,i),b=fin(p,i),fuera=y<a-1||y>b+1,q=e.touches[0];
-  g={p,r,i,a,b,x:q.clientX,y:q.clientY,y0:y,eje:null,baja:fuera||b-y<=HOLGURA,sube:fuera||y-a<=HOLGURA,sobre:e.target,min:e.target.closest?.('.ring')?70:24,v:[]}},{passive:true});
+let dedo=null;
+addEventListener('touchstart',e=>{const p=pagina(),r=p.rollo;dedo=null;if(!r||p.tren||F||e.target.closest?.('.mano,.panel'))return;if(viaje)parar(r);if(e.touches.length===1)dedo={y:e.touches[0].clientY,n:p.n,baja:!queda(1),sube:!queda(-1),de:r.scrollTop}},{passive:true});
+for(const t of['touchend','touchcancel'])addEventListener(t,e=>{const p=pagina(),d=dedo&&dedo.y-e.changedTouches[0].clientY,o=dedo;dedo=null;if(!o||!p.rollo||Math.abs(d)<36||!(d>0?o.baja:o.sube)||Math.abs(p.rollo.scrollTop-o.de)<4)return;
+  const s=Math.sign(d);if(o.n+s<0||o.n+s>=p.secs.length)return;if(irA(o.n+s,s<0,true))p.rollo.classList.add('fijo')},{passive:true}); // fijo: corta la inercia del navegador para que no compitan
+/* Pantallas táctiles. Un gesto que empieza con la sección ya en su borde mueve el tren; cualquier otro es del navegador. Un gesto, una sección como mucho */
+let g=null;
+function frenar(p){const y=ini(p,p.va)+p.mov.queda();p.mov.m.cancel();p.mov=null;poner(p,y)}
+function asomar(p,i){vecina=p.secs[i]||null;if(vecina)pintar(reloj,0);vecina=null} // deja pintado el fondo de la que va a salir antes de que se mueva nada
+if(tactil){
+addEventListener('touchstart',e=>{if(e.touches.length>1){if(g?.eje)soltarDedo(0);g=null;return}
+  const p=pagina();g=null;if(!p.tren||F||p.rollo.classList.contains('fijo')||e.target.closest?.('.mano,.panel,.tirador'))return;
+  const i=p.va??p.n,a=ini(p,i),s=p.secs[i];if(p.mov){if(Math.abs(p.mov.queda())<14){p.mov.m.cancel();p.mov=p.va=null;poner(p,a)}else frenar(p)}
+  const q=e.touches[0],falta=p.y-a,sube=resto(s,-1)<=1,baja=resto(s,1)<=2,hay=k=>k>=0&&k<p.secs.length;
+  g={p,i,a,falta,x:q.clientX,y:q.clientY,y0:p.y,sube,baja,min:hay(i-1)&&(sube||falta<0)?ini(p,i-1):a,max:hay(i+1)&&(baja||falta>0)?ini(p,i+1):a,sobre:e.target,eje:false,v:[]}},{passive:true});
 addEventListener('touchmove',e=>{if(!g)return;const q=e.touches[0],x=q.clientX,y=q.clientY;
-  if(!g.eje){const dx=Math.abs(x-g.x),dy=Math.abs(y-g.y);if(Math.max(dx,dy)<7)return;if(dy<=dx){g=null;return} // de lado: es cosa del globo o de la fila de capturas
-    g.eje='y';g.y=y;soltar();g.sobre.dispatchEvent(new PointerEvent('pointercancel',{bubbles:true,pointerType:'touch'}))}
-  if(e.cancelable)e.preventDefault();const {p,r,i,a,b}=g;let z=g.y0+g.y-y;
-  if(z<a)z=g.sube&&i>0?Math.max(z,fin(p,i-1)):a-(a-z)*GOMA;else if(z>b)z=g.baja&&i<p.secs.length-1?Math.min(z,ini(p,i+1)):b+(z-b)*GOMA;
-  r.scrollTop=z;g.v.push([e.timeStamp,y]);while(g.v.length>2&&e.timeStamp-g.v[0][0]>90)g.v.shift()},{passive:false});
-function soltarDedo(ahora=0){const {p,r,i,a,b,v:m,min}=g,u=m.at(-1),o=m[0],y=r.scrollTop,d=g.y-(u?u[1]:g.y),v=u&&u[0]>o[0]&&ahora-u[0]<80?(o[1]-u[1])/(u[0]-o[0]):0,h=innerHeight;arrastro=performance.now(); // v: px/ms, positiva hacia abajo
-  const pasa=(s,falta)=>s*d>min&&(s*v>TIRON||falta>h*PASA&&s*v>-.1);
-  if(y>b+1)g.baja&&i<p.secs.length-1&&pasa(1,y-b)?encajar_en(ini(p,i+1),v,i+1):encajar_en(b,v,i);
-  else if(y<a-1)g.sube&&i>0&&pasa(-1,a-y)?encajar_en(fin(p,i-1),v,i-1):encajar_en(a,v,i);
-  else if(Math.abs(v)>.06)inercia(v,a,b,i)}
-for(const t of['touchend','touchcancel'])addEventListener(t,e=>{if(!g)return;const o=g;if(o.eje)soltarDedo(t==='touchend'?e.timeStamp:Infinity);
-  else{const y=o.r.scrollTop;if(y<o.a-1||y>o.b+1)encajar_en(y<o.a?o.a:o.b,0,o.i)}g=null},{passive:true}); // un toque a mitad de camino: termina de encajar
-addEventListener('click',e=>{if(performance.now()-arrastro<60){e.preventDefault();e.stopPropagation()}},true); // al soltar después de deslizar no se pulsa nada
+  if(!g.eje){const dx=x-g.x,dy=y-g.y;if(Math.max(Math.abs(dx),Math.abs(dy))<4)return;
+    if(!e.cancelable||Math.abs(dx)>Math.abs(dy)&&!g.falta||!g.falta&&!(dy<0?g.baja:g.sube)){if(g.falta)viajar(g.p,g.i);g=null;return} // de lado, o queda sección por ver: es cosa del navegador
+    g.eje=true;g.y=y;const d=dy<0?1:-1;if(!g.falta)preparar(g.p,g.i+d,d);soltar();asomar(g.p,g.i+d);g.sobre.dispatchEvent(new PointerEvent('pointercancel',{bubbles:true,pointerType:'touch'}))}
+  if(e.cancelable)e.preventDefault();const z=g.y0+g.y-y;deslizando=performance.now()+120;
+  poner(g.p,z<g.min?g.min-(g.min-z)*GOMA:z>g.max?g.max+(z-g.max)*GOMA:z);situar();
+  g.v.push([e.timeStamp,y]);while(g.v.length>2&&e.timeStamp-g.v[0][0]>90)g.v.shift()},{passive:false});
+function soltarDedo(ahora){const {p,i,a,falta,min,max,v:m}=g,u=m.at(-1),o=m[0],h=innerHeight,off=p.y-a,v=u&&u[0]>o[0]&&ahora-u[0]<80?(o[1]-u[1])/(u[0]-o[0]):0,d=u?g.y-u[1]:0; // v y d: positivas hacia abajo
+  let j=i;if(Math.abs(v)>TIRON&&v*d>0)j=v>0?(off<-h*.25?i:i+1):(off>h*.25?i:i-1);else if(Math.abs(off)>h*(falta?.5:PASA)&&v*off>-.1*h)j=i+Math.sign(off);
+  if(j<i&&min===a||j>i&&max===a)j=i;viajar(p,j,v)}
+for(const t of['touchend','touchcancel'])addEventListener(t,e=>{if(!g)return;if(g.eje)soltarDedo(t==='touchend'?e.timeStamp:Infinity);else if(g.falta)viajar(g.p,g.i);g=null},{passive:true})}
 addEventListener('keydown',e=>{const p=pagina();if(!p.rollo||F||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('input,textarea,.mano'))return;
   const d={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key]||(e.key===' '&&!e.target.closest?.('a,button')?(e.shiftKey?-1:1):0);
   if(e.key==='Home'||e.key==='End'){e.preventDefault();irA(e.key==='Home'?0:p.secs.length-1,e.key==='End');return}
-  if(!d)return;e.preventDefault();if(viaje&&destino===null)return;if(queda(d))avanzar(d*innerHeight*(e.key.startsWith('Arrow')?.25:.7));else irA(p.n+d,d<0)});
-for(const p of paginas)if(p.rollo){p.rollo.addEventListener('scroll',()=>{if(tactil)deslizando=performance.now()+140;if(p===pagina())situar()},{passive:true});p.secs.forEach((s,i)=>s.querySelector('.lengueta')?.addEventListener('click',()=>irA(i)))}
-let anchoAntes=innerWidth;addEventListener('resize',()=>{const p=pagina(),gira=innerWidth!==anchoAntes;anchoAntes=innerWidth;if(tactil&&!gira)return situar(); // en el móvil la barra del navegador cambia el alto a cada rato: eso no debe mover nada
-  if(p.rollo&&!viaje){const i=p.n;requestAnimationFrame(()=>{p.rollo.scrollTop=Math.min(Math.max(p.rollo.scrollTop,ini(p,i)),fin(p,i));situar()})}});
+  if(!d)return;e.preventDefault();if(viaje&&destino===null||p.mov)return;if(queda(d))avanzar(d*innerHeight*(e.key.startsWith('Arrow')?.25:.7));else irA(p.n+d,d<0)});
+for(const p of paginas)if(p.rollo){p.rollo.addEventListener('scroll',()=>{if(!p.tren&&p===pagina())situar()},{passive:true});p.secs.forEach((s,i)=>s.querySelector('.lengueta')?.addEventListener('click',()=>irA(i)))}
+addEventListener('resize',()=>{const p=pagina();if(tactil){for(const q of paginas)if(q.tren&&!q.mov&&!g)poner(q,ini(q,q.n));situar();return}if(p.rollo&&!viaje){const i=p.n;requestAnimationFrame(()=>{p.rollo.scrollTop=Math.min(Math.max(p.rollo.scrollTop,ini(p,i)),fin(p,i));situar()})}});
 let soltar=()=>{}; // al cambiar de página, la foto que se esté mirando vuelve a su sitio
 function abrir(){const id=cual(),una=hojas.find(h=>h.id===id)||null;if(una===actual){dispatchEvent(new Event('ruta'));return}
   const antes=actual;actual=una;soltar();
@@ -1095,7 +1117,7 @@ function abrir(){const id=cual(),una=hojas.find(h=>h.id===id)||null;if(una===act
   raiz.classList.toggle('en-hoja',!!una);for(const h of hojas)raiz.classList.toggle('en-'+h.id,h===una);
   for(const a of document.querySelectorAll('.barra nav a'))una&&a.dataset.ruta===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   if(!una&&encima?.matches('.casa'))encima=null;subrayar();situar();if(quieto)pintar(reloj);
-  for(const p of paginas)if(p.rollo&&p!==pagina())setTimeout(()=>{if(p!==pagina()){p.rollo.scrollTop=0;p.n=0}},1000); // al volver, se empieza por la portada
+  for(const p of paginas)if(p.rollo&&p!==pagina())setTimeout(()=>{if(p!==pagina()){colocar(p,0);p.n=0}},1000); // al volver, se empieza por la portada
   document.title=una?una.getAttribute('aria-label')+' | Chinchilla Works':'Chinchilla Works';dispatchEvent(new Event('ruta'))}
 for(const h of hojas)h.inert=true;
 
@@ -1211,7 +1233,7 @@ pausa.addEventListener('click',()=>{quieto=!quieto;try{localStorage.setItem('ani
   else arrancar();moverVideo()});
 rotular();
 addEventListener('hashchange',abrir);addEventListener('popstate',abrir);
-for(const a of document.querySelectorAll('a[data-ruta]'))a.addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const q=paginas.find(p=>p.el.id===a.dataset.ruta),i=a.dataset.seccion?q.secs.findIndex(x=>x.id===a.dataset.seccion):-1;if(i>0&&q!==pagina()){q.rollo.scrollTop=ini(q,i);q.n=i}ir(a.dataset.ruta)}); // data-seccion: abre la página ya colocada en esa sección
+for(const a of document.querySelectorAll('a[data-ruta]'))a.addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const q=paginas.find(p=>p.el.id===a.dataset.ruta),i=a.dataset.seccion?q.secs.findIndex(x=>x.id===a.dataset.seccion):-1;if(i>0&&q!==pagina()){colocar(q,i);q.n=i}ir(a.dataset.ruta)}); // data-seccion: abre la página ya colocada en esa sección
 {const primera=hojas.find(h=>h.id===cual());primera?.classList.add('corta');abrir();if(!primera)situar();primera?.classList.add('corta');requestAnimationFrame(()=>requestAnimationFrame(()=>primera?.classList.remove('corta')))} // al llegar directo, sin barrido
 addEventListener('keydown',e=>{if(e.key==='Escape'&&F)return dejar();if(e.key==='Escape'&&!e.defaultPrevented&&!irA(0)&&actual&&actual.id!=='links')ir('home')});
 }
