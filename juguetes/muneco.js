@@ -110,7 +110,7 @@ function ciclo(t){if(!vivo)return;let h=Math.max(0,Math.min(.034,(t-antes)/1000)
   for(const n of numeros){n.t+=h;n.vy+=900*K()*h;n.x+=n.vx*h;n.y+=n.vy*h}numeros=numeros.filter(n=>n.t<.85);
   pintar();requestAnimationFrame(ciclo)}
 function medir(){const d=Math.min(devicePixelRatio||1,2),w=pista.clientWidth,h=pista.clientHeight;if(!w)return;const antesW=W;W=w;H=h;lienzo.width=W*d;lienzo.height=H*d;g.setTransform(d,0,0,d,0,0);
-  const alto=W<H;S=Math.min(H*(alto?.36:.46),W*(alto?.62:.3));suelo=H*(alto?.86:.82);techo=0;izq=0;der=W;medio=W*(alto?.5:.73); // en ancho, el texto va a la izquierda y el muñeco a la derecha
+  const alto=W<H;S=Math.min(H*(alto?.35:.46),W*(alto?.62:.3));suelo=H*(alto?.89:.82);techo=alto?S*.45:0;izq=0;der=W;medio=W*(alto?.5:.73); // en ancho, el texto va a la izquierda y el muñeco a la derecha
  
   if(!antesW){m.x=medio;m.y=suelo-RAD()}else{m.x*=W/antesW;if(!aire)m.y=suelo-RAD()}}
 pista.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button,a,.panel'))return;const b=pista.getBoundingClientRect();if(golpear(e.clientX-b.left,e.clientY-b.top)&&e.pointerType==='mouse')e.preventDefault()});
