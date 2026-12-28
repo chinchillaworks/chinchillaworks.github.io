@@ -12,15 +12,16 @@
       "titulo": "What's next",
       "juego": {
         "titulo": "Finish HITWAVE",
-        "texto": "The demo is about half an hour long. We're turning it into a full game, with new art, new enemies and a story we actually want to tell."
+        "texto": "The demo is half an hour long. We want the full game to have a story worth playing for.",
+        "enlace": "See the roadmap"
       },
       "steam": {
         "titulo": "Get it on Steam",
-        "texto": "That's where we want to release it. We'll open the store page once the new art is ready. Until then, the demo is free on itch.io."
+        "texto": "The page opens when the new art is ready. You only get one first impression."
       },
       "ferias": {
         "titulo": "Go to more events",
-        "texto": "Nothing teaches us more than watching people play. We've taken it to Salón del Videojuego de Madrid, BIG and Gamergy, and we'll post the next dates here."
+        "texto": "Nothing teaches us more than watching someone play. We'll post the next dates here."
       }
     },
     "publisher": {
@@ -46,6 +47,7 @@
     "descripcion": "Fists-only action seen from above. Chain your hits, fill the power bar and let it all out at once.",
     "boton_trailer": "Watch the trailer",
     "enlace_trailer": "https://www.youtube.com/watch?v=0DvsxR8JLrw",
+    "boton_diario": "Read the dev diary",
     "boton_demo": "Play the free demo",
     "enlace_demo": "https://yojhan.itch.io/hitwave",
     "juego": {
@@ -127,7 +129,7 @@
       "pendiente": {
         "titulo": "Backlog",
         "punto_1": "The full story campaign",
-        "punto_2": "Steam page",
+        "punto_2": "More levels and encounters",
         "punto_3": "Release on Steam"
       },
       "mapa": {
@@ -186,6 +188,13 @@
           "firma": "Chinchilla"
         }
       }
+    },
+    "diario": {
+      "titulo": "Dev diary",
+      "texto": "What we've been up to lately. New things, things we changed our minds about, and how it's all made.",
+      "todo": "Read the whole diary",
+      "leer": "Read it",
+      "pista": "(flip me!)"
     }
   },
 
@@ -213,10 +222,10 @@
       "noche": {
         "pista": "(pull me!)",
         "hora": "03:12",
-        "yojhan_1": "I like pineapple on pizza. Yes, really.",
+        "yojhan_1": "I like pineapple on pizza.",
         "yojhan_2": "I play League of Legends. Please send help.",
         "yojhan_3": "I own five controllers. I have two hands.",
-        "sandra_1": "(Sandra's still deciding what to confess)"
+        "sandra_1": "I like salt a little too much. My kidneys have filed a complaint."
       }
     },
     "donde": {
@@ -225,6 +234,18 @@
       "texto_2": "If you see HITWAVE at an event, come and say hi. One of us will be standing right next to it.",
       "chincheta": "we're here!"
     }
+  },
+
+  "diario": {
+    "_ayuda": "La página del diario. Las entradas no están aquí: cada una es una carpeta dentro de diary/, con su entry.md y sus fotos.",
+    "titulo": "Dev diary",
+    "texto": "How HITWAVE is getting made: what's new, what we threw away, and why.",
+    "todas": "Everything",
+    "versiones": "New versions",
+    "trastienda": "How it's made",
+    "volver": "Back to the diary",
+    "anterior": "Before this",
+    "siguiente": "After this"
   },
 
   "contacto": {
@@ -248,6 +269,7 @@
     "portada": "A video game studio of two, currently making HITWAVE.",
     "hitwave": "Fists-only action seen from above. Chain your hits, fill the power bar and let it all out at once. Free demo for PC.",
     "about": "A studio of two making HITWAVE. Between us, we have worked on commercial games like Everhood, Parkitect and Deer & Boy.",
-    "links": "Play the HITWAVE demo, follow us or write to us."
+    "links": "Play the HITWAVE demo, follow us or write to us.",
+    "diary": "How HITWAVE is getting made: what's new, what we threw away, and why."
   }
 }

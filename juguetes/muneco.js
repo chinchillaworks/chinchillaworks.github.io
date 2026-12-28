@@ -23,14 +23,13 @@ function soplo(f,Q,dur,vol,tipo='bandpass',f1=f){const t=ac.currentTime,s=ac.cre
 function sonar(que,k=1){if(!audio())return;const p=az(.92,1.08)*(1+Math.min(combo.n,30)*.008);
   if(que==='golpe'){tono(190*p,46,.13+.05*k,.95*k);soplo(1900*p,.7,.05,.75*k);soplo(420*p,.9,.09,.7*k)}
   if(que==='bueno'){tono(240*p,38,.26,1.15);soplo(2600,.5,.09,1);soplo(500,.7,.2,.9);tono(880*p,220,.09,.22,'square')}
-  if(que==='suelo'){tono(120*p,42,.14,.75*k);soplo(260,.8,.1,.5*k)}
-  if(que==='aire')soplo(500,1.2,.14,.22,'bandpass',1700)}
+  if(que==='suelo'){tono(120*p,42,.14,.75*k);soplo(260,.8,.1,.5*k)}}
 
 /* ---------- Golpe ---------- */
 const centro=()=>[m.x+Math.sin(m.a)*S*.2,m.y-Math.cos(m.a)*S*.2]; // mitad del cuerpo; m.x y m.y están en la panza, que pesa más
 function alcance(x,y){const s=Math.sin(-m.a),c=Math.cos(-m.a),dx=x-m.x,dy=y-m.y,lx=dx*c-dy*s,ly=dx*s+dy*c;return lx>-S*.42&&lx<S*.42&&ly>-S*.8&&ly<S*.42}
 function golpear(x,y){const [cx,cy]=centro();
-  if(!alcance(x,y)){sonar('aire');return false}
+  if(!alcance(x,y))return false;
   const k=K(),nx=lim((cx-x)/(S*.3),-1,1),ny=lim((cy-y)/(S*.5),-1,1),desdeArriba=ny>.45; // ny>0: el golpe viene de arriba
   combo.n++;combo.queda=A.MARGEN;combo.pierde=0;const gordo=combo.n%10===0,dano=Math.round((gordo?az(38,52):az(8,15))*(1+Math.min(combo.n,40)*.03)),f=gordo?1.35:1;combo.total+=dano;
   m.vx=m.vx*.25+(nx*A.FUERZA+az(-40,40))*k*f;

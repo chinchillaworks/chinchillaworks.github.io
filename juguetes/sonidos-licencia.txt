@@ -3,7 +3,8 @@ Todos los sonidos tienen licencia Creative Commons CC0: se pueden usar gratis, t
 arrancar.mp3 (papel rasgado): grabación de Ben Burnes, del paquete media-cut-workbench-sounds-sfx
 https://www.npmjs.com/package/media-cut-workbench-sounds-sfx
 
-El resto: Kenney (kenney.nl), packs RPG Audio, Casino Audio y UI Audio
+El resto: Kenney (kenney.nl), packs RPG Audio, Casino Audio, UI Audio e Interface Sounds
 https://kenney.nl/assets/rpg-audio
 https://kenney.nl/assets/casino-audio
 https://kenney.nl/assets/ui-audio
+https://kenney.nl/assets/interface-sounds

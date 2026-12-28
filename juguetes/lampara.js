@@ -8,7 +8,7 @@ const PESO=2400,TIRA=620,FRENO=20,BOTE=400,AIRE=1.3;
 let x=AX,y=AY+LARGO,vx=0,vy=0,mano=null,armado=true,vivo=false,antes=0,lado=1;
 function pinta(){const l=Math.hypot(x-AX,y-AY)||1,floja=Math.max(0,LARGO-3-l),comba=Math.sqrt(floja*l*1.4)*lado,cx=(AX+x)/2+(x-AX)*.12+comba*(y-AY)/l,cy=(AY+y)/2-comba*(x-AX)/l;if(!floja)lado=vx>0?-1:1; // floja, la cadena se comba hacia un lado
   hilo.setAttribute('d',`M${AX} ${AY}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`);bola.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(-(x-AX)*.35).toFixed(1)})`);tirador.style.transform=`translate(${(x-AX)/420*100/.16}%,${(y-AY-LARGO)/600*100/.17}%)`}
-function luz(si){sec.classList.toggle('apagada',!si);si?delete sec.dataset.oscura:sec.dataset.oscura='';tirador.setAttribute('aria-pressed',!si);for(const d of dia)d.inert=!si;for(const n of noche)n.inert=si;C.situar()}
+function luz(si){sec.classList.toggle('apagada',!si);si?delete sec.dataset.oscura:sec.dataset.oscura='';tirador.setAttribute('aria-pressed',!si);for(const d of dia)d.inert=!si;for(const n of noche)n.inert=si;const r=document.documentElement;r.classList.add('de-golpe');C.situar();void r.offsetWidth;r.classList.remove('de-golpe')}
 function cambia(){luz(sec.classList.contains('apagada'));C.suena?.('lampara');lamp.classList.add('tocada');if(!C.quieto()){svg.classList.remove('vibra2');void svg.getBoundingClientRect();svg.classList.add('vibra2')}}
 function ciclo(t){const h=Math.min(.033,(t-antes)/1000)/4;antes=t;
   for(let i=0;i<4;i++){
