@@ -2,14 +2,28 @@ titulo: Learning to fight
 fecha: 2026-10-23
 version: 0.2
 portada: azoteas
-resumen: A tutorial, wet rooftops and somebody to show you around.
+resumen: A first chapter that teaches you to fight, out on the rooftops and in the rain.
 autor: Yojhan
 ---
 New games now start with a chapter that teaches you how to fight.
 
-- One move at a time, and the game waits until you try it
-- Rooftops to jump between, with rain
-- A companion who shows you the way
+The first version threw you into a closed level and expected you to work things out. This one begins outside, on the rooftops, with somebody to show you around.
+
+## One thing at a time
+
+Nobody remembers a list of buttons they read on a loading screen. So each move shows up when you need it: the game stops, tells you what to press and waits until you try it. Then the fight goes on.
+
+The first enemy is in on it too. He lets you finish a whole combo before he hits back, because the first thing you should feel is what it's like to land one.
+
+## Up on the roof
+
+You get from one rooftop to the next with a jump, and that jump is a single button. This isn't a platformer and I didn't want anyone falling off a ledge while they're still learning to punch. Each jump also closes the way back, so you never have to walk through an empty place twice.
+
+And it rains. It didn't have to, but it's a lot better with rain.
+
+## Somebody to follow
+
+You're not alone up there. The one who finds you knows the way, and explains what's going on with far more confidence than he should.
 
 > He hides when the fight starts. Fair enough.
 

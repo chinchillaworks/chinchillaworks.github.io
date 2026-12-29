@@ -27,8 +27,8 @@
     },
     "publisher": {
       "titulo": "Looking for a publisher",
-      "texto": "We have a free demo, a combat system that people at events kept coming back to, and a plan for the rest of the game.",
-      "texto_2": "We're looking for someone to help us with funding, marketing and getting it out there. If that sounds like you, take a strip or write to us.",
+      "texto": "HITWAVE already has a free demo, and people at events have loved playing it.",
+      "texto_2": "Now we're looking for a partner to help us take it to the next level, from funding and marketing to the final release. Interested? We'd love to hear from you.",
       "cartel_arriba": "Wanted",
       "cartel_abajo": "A publisher",
       "cartel_recompensa": "Reward: one very good game",
@@ -48,7 +48,7 @@
     "descripcion": "A fast-paced beat 'em up where once you get in the zone, nothing can stop you.",
     "boton_trailer": "Watch the trailer",
     "enlace_trailer": "https://www.youtube.com/watch?v=0DvsxR8JLrw",
-    "boton_diario": "Read the dev diary",
+    "boton_diario": "Read the devlog",
     "boton_demo": "Play the free demo",
     "enlace_demo": "https://yojhan.itch.io/hitwave",
     "juego": {
@@ -69,38 +69,39 @@
       },
       "musica": {
         "titulo": "Music",
-        "texto": "NAVI and Aiko el grupo"
+        "texto": "Aiko el grupo and NAVI"
       },
       "combo": {
-        "titulo": "Keep the combo alive",
-        "texto": "Every hit fills your power bar, and the fuller it is, the more upgrades kick in. So the best way to stay safe is to keep attacking. If you get hit you lose part of it, not all of it."
+        "titulo": "It's all about the combo",
+        "texto": "Anyone can pick it up and start fighting. Getting good at it is another story. Combos branch out in different directions, so you end up finding your own style. And the longer you keep one going, the faster you attack, the further you reach and the harder you hit."
       },
       "grupo": {
-        "titulo": "Always outnumbered",
-        "texto": "Enemies take turns instead of piling on, and they warn you before the big attacks: that yellow circle means move. Who goes down first is up to you."
+        "titulo": "Beat the odds",
+        "texto": "There will always be more of them, and they know how to work together. But numbers are all they have. Pick your targets, break up the group and make them wish they'd brought more people."
       },
       "impacto": {
-        "titulo": "Punches you can feel",
-        "texto": "The game freezes for an instant on every good hit, the camera shakes, and time slows down when you parry. We've spent a lot of time on this part."
+        "titulo": "It just feels good",
+        "texto": "Before anything else, we wanted fighting to be fun on its own. We've spent months on how you move, how every hit lands and how one attack flows into the next, until just hitting something felt great."
       },
       "modos": {
-        "titulo": "A story and an arcade mode",
-        "texto": "The demo opens with a short prologue and a shelter full of people to talk to. At events we've also been showing an arcade mode: wave after wave, until you can't take any more."
+        "titulo": "Two ways to play",
+        "texto": "The main one is a linear campaign with a story to tell. Now that the combat is in place, that's what we're focusing on. There's also an arcade mode inspired by roguelikes, all about getting through wave after wave. It's there for when you've finished the story, or when you just want to fight and switch your brain off."
       }
     },
     "como": {
-      "titulo": "How it plays",
-      "golpea": {
-        "titulo": "Hit",
-        "texto": "Chain light and heavy attacks, or branch out from a dash or a parry."
+      "titulo": "The combat",
+      "intro": "It's what ties everything in HITWAVE together.",
+      "mueve": {
+        "titulo": "Always on the move",
+        "texto": "Pick a target and your next hit takes you straight to them. Switch to someone else mid-combo and you're already there. You never have to stop moving."
       },
-      "llena": {
-        "titulo": "Fill the bar",
-        "texto": "Fighting well builds power. Each section of the bar switches on upgrades you've picked."
+      "poder": {
+        "titulo": "Turn up the heat",
+        "texto": "Your power bar is the heat of the fight. Play well and it climbs, giving you new abilities and new ways to fight. But careful: what you earn by playing well, you can lose by playing badly."
       },
-      "gasta": {
-        "titulo": "Spend it or keep it",
-        "texto": "Hold on to your power, or burn it all on a finisher that also heals you."
+      "defensa": {
+        "titulo": "Hit back",
+        "texto": "Block it, dash out of the way or, best of all, parry it. Time slows down for a moment, and now it's your turn."
       }
     },
     "muneco": {
@@ -191,9 +192,9 @@
       }
     },
     "diario": {
-      "titulo": "Dev diary",
+      "titulo": "Devlog",
       "texto": "What we've been up to lately. New things, things we changed our minds about, and how it's all made.",
-      "todo": "Read the whole diary",
+      "todo": "Read the whole devlog",
       "leer": "Read it",
       "pista": "(flip me!)"
     }
@@ -239,12 +240,13 @@
 
   "diario": {
     "_ayuda": "La página del diario. Las entradas no están aquí: cada una es una carpeta dentro de diary/, con su entry.md y sus fotos.",
-    "titulo": "Dev diary",
+    "titulo": "Devlog",
     "texto": "How HITWAVE is getting made: what's new, what we threw away, and why.",
     "todas": "Everything",
-    "versiones": "New versions",
-    "trastienda": "How it's made",
-    "volver": "Back to the diary",
+    "versiones": "Patch notes",
+    "trastienda": "Behind the scenes",
+    "volver": "Back to the devlog",
+    "entonces": "Back in",
     "anterior": "Before this",
     "siguiente": "After this"
   },
@@ -263,6 +265,15 @@
     "correo_titulo": "Email us",
     "web_titulo": "Visit our website",
     "web_texto": "chinchillaworks.com"
+  },
+
+  "no_encontrada": {
+    "_ayuda": "La página que sale cuando una dirección no existe.",
+    "titulo": "This page isn't here",
+    "texto": "Maybe the link is wrong, maybe we moved it, or maybe somebody ate it. We're looking into it.",
+    "boton": "Go to the home page",
+    "boton_2": "See HITWAVE",
+    "nota": "(it wasn't me)"
   },
 
   "al_compartir": {

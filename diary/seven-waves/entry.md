@@ -2,14 +2,20 @@ titulo: Seven waves
 fecha: 2026-10-15
 version: 0.1
 portada: olas
-resumen: The first level you could actually play.
+resumen: The first version you could download, start and finish.
 autor: Yojhan
 ---
-The first level you could actually play, from beginning to end.
+This is the first version of HITWAVE I put online. Before it, what I had was mostly a test arena for trying out attacks and enemies. This one you could download, start and finish.
 
-- Seven waves, from a single enemy to a bit of everyone at once
-- Music, and doors that sound like doors
-- The main menu, also in Spanish
+I uploaded it to itch.io and sent it to my classmates. There's a single level with seven waves. The first one is just one enemy, so you can get used to the controls in peace. By the last one there's a bit of everything coming at you at once.
+
+It also starts to look like a game. There's a main menu, there's music while you play, and the doors finally sound like doors. Small things, but until you put them in, everything feels like a prototype.
+
+## What came back
+
+The good news was the combat. People said it was comfortable to play and that the hits felt physical. I'd been working on that since the very first prototype, so it was a relief to read it from people who hadn't been following the project.
+
+The rest was harder to read and a lot more useful. Enemies attacked without warning. You couldn't tell when you'd pulled off a parry. The whole level was indoors, with no daylight, and it felt claustrophobic. Most of what came over the next few weeks started with that list.
 
 > There's a secret. Try spinning in place for a while.
 

@@ -2,14 +2,28 @@ titulo: Make it yours
 fecha: 2026-11-05
 version: 0.5 & 0.6
 portada: tienda
-resumen: A skill tree, one modifier for each section of the power bar, and a shop.
+resumen: A skill tree, a modifier for each section of the power bar, and a shop at the end of the world.
 autor: Yojhan
 ---
-Until now everybody played with the same character. From here on, you choose what yours is good at.
+Until now, everybody played with the same character. From here on, you decide what yours is good at.
 
-- A skill tree, where Resonance buys new skills
-- One modifier for each section of the power bar, and six new ones to find
-- A shop to spend what you earn
+## The skill tree
+
+It has three branches: attack, defense and power. Some skills just make you tougher or stronger, and there's nothing wrong with that. The most interesting ones give you something new to do, like a way to start a combo right out of a dash, or straight after a parry.
+
+You pay for them with Resonance. You don't get it for beating enemies, because a good player and a bad one beat exactly the same number of them. You get it for how you fight: long combos, parries, not getting hit. The better you play, the sooner you get to choose.
+
+![The skill tree](tree.webp)
+
+## Modifiers
+
+The power bar has three sections, and now each of them carries a modifier that switches on when the bar gets there. The first one is on most of the time, so it's a small push. The third one needs a full bar, so it can afford to be ridiculous.
+
+There are six new ones to find. Some come from the story, some are hidden, some you unlock just by playing a certain way, and the rest are in the shop.
+
+## The shop
+
+It's run by a man who charges double because it's the end of the world. He has a point.
 
 > Two versions in one night. Don't do that.
 

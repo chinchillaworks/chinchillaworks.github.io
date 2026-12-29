@@ -5,11 +5,21 @@ portada: descarga
 resumen: The Arena, now in the free demo, with a score you can follow.
 autor: Yojhan
 ---
-We'd already shown the Arena at an event. With this version it went into the free demo, so anyone can play it.
+I'd already taken the Arena to an event. With this version it goes into the free demo, so you don't have to travel to play it.
 
-- A score you can follow: every hit, parry and bonus shows up as you earn it
-- Health and power orbs that fly to you, and barrels you can hit
-- A chance of a critical hit for everyone, and a fairer parry
+## Where the points come from
+
+At an event I could stand next to you and explain the score. At home I can't, so now it explains itself. Every hit, every parry and every bonus shows up as you earn it. Combos multiply what you get and taking a hit costs you, which is another way of saying that the score wants the same thing the game does.
+
+There's also more to use on the court. Defeated enemies can leave health and power behind, and it flies to you so you don't have to stop to pick it up. The barrels can be hit, and they hurt you too, so choose where you stand. If you knock somebody back, the game helps you a little and aims them at whoever is nearby.
+
+## A fairer parry
+
+You could press at the right time and still get hit, and there are few things more annoying. The parry now counts from the moment you press the button, and pressing it again no longer cancels it. If you saw it coming, it works.
+
+## And in English
+
+The game now starts in English unless you tell it otherwise. Spanish is still there, in Settings.
 
 ::: Everything in 0.12
 - Small chance of a critical hit, higher on strong hits and lower on light ones. The Crit modifier raises it
