@@ -20,7 +20,7 @@ async function coger(o){if(M)return;const b=o.el.getBoundingClientRect();mano.cl
   M={o,p:0,v:0,cae:false,y:0,vy:0,g:0,vg:0,t:performance.now(),x0:(b.left+b.right)/2-innerWidth/2,y0:(b.top+b.bottom)/2-innerHeight/2,e0:b.height/papel.offsetWidth,rx:0,ry:0,RX:0,RY:0};
   C.suena?.('arrancar',{vol:.9});o.el.classList.add('cogida');poste.closest('.rollo').classList.add('fijo');requestAnimationFrame(volar);
   const ok=await copiar(papel.textContent.trim());papel.focus({preventScroll:true});if(ok)avisar()}
-function soltar(){if(!M||M.cae)return;M.cae=true;C.suena?.('caer',{vol:.7,tono:.9});M.vy=-240;M.vg=(Math.random()-.5)*50;poste.closest('.rollo').classList.remove('fijo');toast.classList.remove('si')}
+function soltar(){if(!M||M.cae)return;M.cae=true;C.suena?.('caer',{vol:.7});M.vy=-240;M.vg=(Math.random()-.5)*50;poste.closest('.rollo').classList.remove('fijo');toast.classList.remove('si')}
 function volar(t){const m=M;if(!m)return;const h=Math.max(0,Math.min(.033,(t-m.t)/1000));m.t=t;
   if(C.quieto()){m.p=1;if(m.cae)m.y=1e5}
   else for(let i=0;i<4;i++){m.v+=((1-m.p)*105-m.v*15.5)*h/4;m.p+=m.v*h/4}

@@ -7,21 +7,22 @@
   ],
 
   "portada": {
-    "lema": "A video game studio of two, currently making HITWAVE.",
+    "lema": "We're an indie game studio, currently making HITWAVE.",
+    "novedades": "Check out the latest news",
     "planes": {
-      "titulo": "What's next",
+      "titulo": "What we're up to",
       "juego": {
-        "titulo": "Finish HITWAVE",
-        "texto": "The demo is half an hour long. We want the full game to have a story worth playing for.",
-        "enlace": "See the roadmap"
-      },
-      "steam": {
-        "titulo": "Get it on Steam",
-        "texto": "The page opens when the new art is ready. You only get one first impression."
+        "titulo": "Making HITWAVE",
+        "texto": "A fast-paced beat 'em up where once you get in the zone, nothing can stop you. There's a free demo out now, and a Steam page on the way.",
+        "enlace": "See the game"
       },
       "ferias": {
-        "titulo": "Go to more events",
-        "texto": "Nothing teaches us more than watching someone play. We'll post the next dates here."
+        "titulo": "Going to events",
+        "texto": "Nothing teaches us more than watching someone play. We're planning to be at Japan Weekend Madrid in February."
+      },
+      "jams": {
+        "titulo": "Joining game jams",
+        "texto": "We love game jams and join them whenever we can. In January we'll be back for the Global Game Jam, more excited than ever."
       }
     },
     "publisher": {
@@ -44,16 +45,16 @@
     "ferias": "Exhibited at",
     "musica": "Featuring music by Aiko el grupo",
     "discografica": "Courtesy of Elefant Records",
-    "descripcion": "Fists-only action seen from above. Chain your hits, fill the power bar and let it all out at once.",
+    "descripcion": "A fast-paced beat 'em up where once you get in the zone, nothing can stop you.",
     "boton_trailer": "Watch the trailer",
     "enlace_trailer": "https://www.youtube.com/watch?v=0DvsxR8JLrw",
     "boton_diario": "Read the dev diary",
     "boton_demo": "Play the free demo",
     "enlace_demo": "https://yojhan.itch.io/hitwave",
     "juego": {
-      "titulo": "About the game",
-      "texto": "HITWAVE is a top-down beat 'em up where the combo comes first. The longer you keep it going, the stronger you get, and a bad hit costs you part of it.",
-      "texto_2": "Two attack buttons, a guard, a parry and a dash. The hard part isn't the controls: it's reading the group and choosing who to hit next.",
+      "titulo": "What is HITWAVE?",
+      "texto": "HITWAVE is a fast-paced, top-down beat 'em up where you're always outnumbered but never outmatched. Every fight starts as chaos, and it's up to you to take control of it.",
+      "texto_2": "Keep the pressure on, feel the momentum build, and once you get in the zone, nothing can stop you.",
       "genero": {
         "titulo": "Genre",
         "texto": "Top-down beat 'em up"
@@ -68,7 +69,7 @@
       },
       "musica": {
         "titulo": "Music",
-        "texto": "Featuring Aiko el grupo"
+        "texto": "NAVI and Aiko el grupo"
       },
       "combo": {
         "titulo": "Keep the combo alive",
@@ -91,7 +92,7 @@
       "titulo": "How it plays",
       "golpea": {
         "titulo": "Hit",
-        "texto": "Chain light and heavy attacks, or branch out from a dash or a parry. No weapons, just fists."
+        "texto": "Chain light and heavy attacks, or branch out from a dash or a parry."
       },
       "llena": {
         "titulo": "Fill the bar",
@@ -266,8 +267,8 @@
 
   "al_compartir": {
     "_ayuda": "Lo que sale en Google o al pegar un enlace en WhatsApp o Discord. Es lo único que no cambia solo: hay que volver a generar la web.",
-    "portada": "A video game studio of two, currently making HITWAVE.",
-    "hitwave": "Fists-only action seen from above. Chain your hits, fill the power bar and let it all out at once. Free demo for PC.",
+    "portada": "An indie game studio, currently making HITWAVE.",
+    "hitwave": "A fast-paced beat 'em up where once you get in the zone, nothing can stop you. Free demo for PC.",
     "about": "A studio of two making HITWAVE. Between us, we have worked on commercial games like Everhood, Parkitect and Deer & Boy.",
     "contact": "Play the HITWAVE demo, follow us or write to us.",
     "diary": "How HITWAVE is getting made: what's new, what we threw away, and why."
