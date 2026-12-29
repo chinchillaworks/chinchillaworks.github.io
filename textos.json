@@ -116,23 +116,25 @@
       "nota": "No dates yet. We'd rather show it when it's good.",
       "hecho": {
         "titulo": "Done",
-        "punto_1": "Combat system: combos, guard, parry and dash",
-        "punto_2": "Power bar, upgrades and finisher",
-        "punto_3": "Six types of enemies",
-        "punto_4": "Arcade mode, played at events",
-        "punto_5": "Free demo on itch.io"
+        "punto_1": "Combat system",
+        "punto_2": "Enemy coordination",
+        "punto_3": "Power and upgrades",
+        "punto_4": "Level editor",
+        "punto_5": "Arcade mode",
+        "punto_6": "Free demo on itch.io"
       },
       "curso": {
         "titulo": "In progress",
-        "punto_1": "Reworking the enemies",
-        "punto_2": "A new look for characters and places",
-        "punto_3": "Writing a new story"
+        "punto_1": "Enemy redesign",
+        "punto_2": "New art direction",
+        "punto_3": "Story and characters"
       },
       "pendiente": {
         "titulo": "Backlog",
-        "punto_1": "The full story campaign",
-        "punto_2": "More levels and encounters",
-        "punto_3": "Release on Steam"
+        "punto_1": "Story campaign",
+        "punto_2": "Levels and encounters",
+        "punto_3": "Steam page",
+        "punto_4": "Full release"
       },
       "mapa": {
         "pista": "(open me!)",
@@ -185,7 +187,6 @@
         },
         "notas": {
           "nombre": "Fight Academy",
-          "foto": "pow!",
           "escala": "1 cm : 1 punch",
           "firma": "Chinchilla"
         }
@@ -195,32 +196,31 @@
       "titulo": "Devlog",
       "texto": "What we've been up to lately. New things, things we changed our minds about, and how it's all made.",
       "todo": "Read the whole devlog",
-      "leer": "Read it",
-      "pista": "(flip me!)"
+      "leer": "Read it"
     }
   },
 
   "about": {
-    "presentacion": "We're a studio of two. Between us, we've worked on commercial games like Everhood, Parkitect and Deer & Boy.",
-    "segunda_linea": "HITWAVE is the first one we're making together.",
+    "presentacion": "We're a two-person studio making games from start to finish. That's one person for the code, one for the art, and both for everything nobody warned us about.",
+    "segunda_linea": "Chinchilla comes with years of experience at other studios, helping bring games like Peglin, Everhood and Parkitect to more players. Now all of that goes into HITWAVE.",
     "pista_ordenador": "(click me!)",
     "pista_movil": "(tap me!)",
     "yojhan": {
       "nombre": "Yojhan",
       "puesto": "Game design and code",
-      "texto": "Hola Pepsi cola. I began HITWAVE as my master's thesis and never really stopped."
+      "texto": "Hola Pepsi cola. HITWAVE began as my master's thesis. It got a little out of hand."
     },
     "sandra": {
       "nombre": "Sandra",
       "puesto": "The artist",
-      "texto": "We met at a convention, I like making art, and here I am."
+      "texto": "We met at a convention, did a few game jams and ended up starting a studio. And yes, I drew the chinchilla."
     },
     "quienes": {
-      "titulo": "Who's who",
-      "yojhan_1": "I design the game and write the code. HITWAVE started as my master's thesis, and I spent a year building it on my own: the combat, the levels, and the tools I needed to make both.",
-      "yojhan_2": "I care about how a game feels in your hands before anything else. If a punch doesn't feel right, nothing around it matters.",
-      "sandra_1": "I'm the artist. Characters, places, menus: if you can see it, it goes through me. I like drawing, painting and making things look nice, so I guess making games is a pretty good fit.",
-      "sandra_2": "I also take care of our socials, so I'm probably the one you'll find lurking around there.",
+      "titulo": "The team",
+      "yojhan_1": "I design the game and write the code. I studied game development, then game design, and I've spent the last few years doing both at other studios.",
+      "yojhan_2": "I built HITWAVE on my own for a year before Sandra joined. I care about how a game feels in your hands before anything else: if a hit doesn't feel right, nothing around it matters.",
+      "sandra_1": "I'm the artist. Characters, places, menus: if you can see it, it goes through me. I have a degree in art and design, and I'm now doing a master's in 2D and 3D art for games.",
+      "sandra_2": "I've also done graphic design and video at a marketing agency, so I take care of our socials too. I'm probably the one you'll find lurking around there.",
       "noche": {
         "pista": "(pull me!)",
         "hora": "03:12",
@@ -232,8 +232,9 @@
     },
     "donde": {
       "titulo": "Based in Spain",
-      "texto": "We're a team of two, working from Spain.",
-      "texto_2": "If you see HITWAVE at an event, come and say hi. One of us will be standing right next to it.",
+      "texto": "We don't have an office. Yojhan is in Madrid, Sandra is in Bilbao, and we make HITWAVE remotely, with some 400 km of road in between.",
+      "texto_2": "We do get around, though. A game jam or an event is always a good excuse to travel and work from the same table for a few days.",
+      "texto_3": "If you see HITWAVE at an event, come and say hi. One of us will be standing right next to it.",
       "chincheta": "we're here!"
     }
   },

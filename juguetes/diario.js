@@ -52,7 +52,7 @@ function encajar(){let k=1;const pon=()=>taco.style.setProperty('--k',k.toFixed(
 function poner(desde){hojas.forEach((a,i)=>{const pasada=i<n,cambia=pasada!==a.classList.contains('pasada'),turno=Math.max(0,n>desde?i-desde:desde-1-i);a.style.setProperty('--esp',cambia?turno*PASO+'ms':'0ms');a.classList.toggle('pasada',pasada);a.inert=i!==n;a.ariaHidden=i===n?'false':'true';
     const g=guias.children[i];g.style.setProperty('--esp',cambia?turno*PASO+'ms':'0ms');g.classList.toggle('tras',pasada);if(cambia||pasada)g.classList.toggle('vuelve',!pasada)});
   [...guias.children].forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
-function ir(i){i=(i+hojas.length)%hojas.length;if(i===n)return;const de=n;n=i;poner(de);libreta.classList.add('tocada');const c=Math.min(4,Math.abs(i-de));for(let j=0;j<c;j++)C.suena?.('desplegar',{vol:.7-.1*j,tono:(i>de?1:.92)+j*.04,en:j*PASO/1000})}
+function ir(i){i=(i+hojas.length)%hojas.length;if(i===n)return;const de=n;n=i;poner(de);const c=Math.min(4,Math.abs(i-de));for(let j=0;j<c;j++)C.suena?.('desplegar',{vol:.7-.1*j,tono:(i>de?1:.92)+j*.04,en:j*PASO/1000})}
 taco.addEventListener('click',e=>{if(!e.target.closest('a'))ir(n+1)}); // en la última, vuelve a la primera
 guias.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();e.stopPropagation();ir(n+d);guias.children[n].focus({preventScroll:true})});
 let dedo=null;taco.addEventListener('touchstart',e=>{dedo=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
