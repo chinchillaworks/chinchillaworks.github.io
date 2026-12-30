@@ -279,6 +279,102 @@
     "nota": "no peeking"
   },
 
+  "sandra": {
+    "_ayuda": "El portfolio de Sandra, chinchillaworks.com/sandra. Cada dibujo de \"obras\" lleva: imagen (un archivo de media/sandra/, o \"logo\" para la chinchilla), alt (qué se ve, para quien no puede verlo), titulo, texto y con (el programa; puede quedar vacío). Salen en este orden. Antes de ellos sale \"proyecto\", su trabajo de fin de grado, con sus imágenes y el pie de cada una.",
+    "titulo": "Sandra",
+    "foto": "Me, by me",
+    "puesto": "The artist at Chinchilla",
+    "texto": "I'm one half of Chinchilla. I look after everything you can see in HITWAVE, our game: characters, places, menus and whatever else comes up.",
+    "texto_2": "I come from art and design. Now I'm learning to take what I draw into 3D, and we're building a new look for the game together.",
+    "estudios": {
+      "titulo": "Education",
+      "punto_1": "Master's in 2D and 3D Art for Video Games, UNIR (in progress)",
+      "punto_2": "Degree in Creation and Design, University of the Basque Country (UPV/EHU)"
+    },
+    "experiencia": {
+      "titulo": "Experience",
+      "punto_1": "Artist at Chinchilla Works (2026 - present)",
+      "punto_2": "Graphic design, video and social media at Gomarly, a marketing agency (internship, Oct - Dec 2026)"
+    },
+    "trabajos": "My work",
+    "proyecto": {
+      "imagen": "scarlet-libro.webp",
+      "alt": "The two printed books of La leyenda de Scarlet: the art book, with a crowned warrior on the cover, and the written thesis",
+      "titulo": "La leyenda de Scarlet",
+      "subtitulo": "The Legend of Scarlet. Bachelor's thesis, 2026",
+      "texto": "The art and concept for a 2D fantasy video game. Characters, enemies, places, props, levels, animation and cutscenes, all collected in a printed art book of more than 150 pages.",
+      "imagenes": [
+        {
+          "imagen": "scarlet-scarlet.webp",
+          "alt": "Character sheets for Scarlet: a painted portrait, dress and armour versions, crown and swords",
+          "pie": "Scarlet, the main character"
+        },
+        {
+          "imagen": "scarlet-primera-dama.webp",
+          "alt": "The First Lady, a hooded woman with a halo and a spinning wheel, with sketches of her attacks",
+          "pie": "The First Lady, with sketches of her attacks"
+        },
+        {
+          "imagen": "scarlet-oraculo.webp",
+          "alt": "The Oracle: silhouettes, hairstyles and two finished drawings holding a sprig of leaves",
+          "pie": "The Oracle, from silhouette to final design"
+        },
+        {
+          "imagen": "scarlet-enemigos.webp",
+          "alt": "Dark hooded figures with skull staffs and crows, from first silhouettes to a finished boss",
+          "pie": "Looking for the right shape for an enemy"
+        },
+        {
+          "imagen": "scarlet-niveles.webp",
+          "alt": "Side view of the castle's rooms, from grey blocks to colour, with notes on the player's route",
+          "pie": "Level design for the castle"
+        },
+        {
+          "imagen": "scarlet-castillo.webp",
+          "alt": "Furniture, windows, statues, doors, plants and columns drawn as separate pieces",
+          "pie": "Props for the castle"
+        },
+        {
+          "imagen": "scarlet-niebla.webp",
+          "alt": "Snowy forest scenes with a small red-haired figure, ruins and three giant statues on a bridge",
+          "pie": "The Fog"
+        },
+        {
+          "imagen": "scarlet-bosque.webp",
+          "alt": "Two paintings of a forest of red leaves and pale trunks reflected in water",
+          "pie": "The Amber Forest, concept art"
+        },
+        {
+          "imagen": "scarlet-cinematicas.webp",
+          "alt": "Fourteen painted frames: a battle, a crown, a throne and a coronation",
+          "pie": "Illustrations for the cutscenes"
+        },
+        {
+          "imagen": "scarlet-animaciones.webp",
+          "alt": "Animation frames for Scarlet: walking, running, jumping and sword attacks with red trails",
+          "pie": "Animation for Scarlet. Idle, jump and run by Xavi Souto Buenafé"
+        }
+      ]
+    },
+    "obras": [
+      {
+        "imagen": "logo",
+        "alt": "",
+        "titulo": "The chinchilla",
+        "texto": "The logo and mascot of our studio. One solid shape, one very long tail and a pair of eyes.",
+        "con": ""
+      },
+      {
+        "imagen": "../yojhan.webp",
+        "alt": "Drawing of Yojhan, by Sandra",
+        "titulo": "Team portraits",
+        "texto": "The two pictures of us that we use on our website. This one is Yojhan. The one at the top of this page is me.",
+        "con": ""
+      }
+    ],
+    "contacto": "Want to get in touch? Write to us at"
+  },
+
   "no_encontrada": {
     "_ayuda": "La página que sale cuando una dirección no existe.",
     "titulo": "This page isn't here",
