@@ -268,6 +268,17 @@
     "web_texto": "chinchillaworks.com"
   },
 
+  "privacidad": {
+    "_ayuda": "La página chinchillaworks.com/privacy, que se abre desde Contact. Dice qué cuenta la web. Si cambia algo de lo que se cuenta, hay que cambiarlo aquí.",
+    "titulo": "Privacy",
+    "texto": "We count visits to this website to see which pages people like. We don't use cookies, and we don't know who you are.",
+    "texto_2": "The counting is done by a service called Umami. It sees the page you're on, the website you came from, your browser, device, screen size and language, and roughly where you are. It also counts clicks on links like our demo or our trailer.",
+    "texto_3": "Umami uses your IP address to work out that location and to avoid counting you twice, but it isn't saved with our stats. We never sell or share these numbers, and we keep them for 25 months at most.",
+    "texto_4": "If you turn off the sound or the animations, or land a good combo on the dummy, your browser remembers it. That never leaves your device.",
+    "preguntas": "Any questions? Write to us at",
+    "nota": "no peeking"
+  },
+
   "no_encontrada": {
     "_ayuda": "La página que sale cuando una dirección no existe.",
     "titulo": "This page isn't here",
@@ -281,7 +292,7 @@
     "_ayuda": "Lo que sale en Google o al pegar un enlace en WhatsApp o Discord. Es lo único que no cambia solo: hay que volver a generar la web.",
     "portada": "An indie game studio, currently making HITWAVE.",
     "hitwave": "A fast-paced beat 'em up where once you get in the zone, nothing can stop you. Free demo for PC.",
-    "about": "A studio of two making HITWAVE. Between us, we have worked on commercial games like Everhood, Parkitect and Deer & Boy.",
+    "about": "A two-person studio making games from start to finish. Currently working on HITWAVE.",
     "contact": "Play the HITWAVE demo, follow us or write to us.",
     "diary": "How HITWAVE is getting made: what's new, what we threw away, and why."
   }
